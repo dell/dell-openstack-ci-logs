@@ -1,0 +1,849 @@
+all:
+  children:
+    tempest:
+      hosts:
+        controller: null
+    zuul_unreachable:
+      hosts: {}
+  hosts:
+    controller:
+      ansible_connection: ssh
+      ansible_host: <hidden>
+      ansible_port: 22
+      ansible_python_interpreter: auto
+      ansible_user: zuul
+      configure_swap_size: 8192
+      devstack_local_conf:
+        post-config:
+          $CINDER_CONF:
+            DEFAULT:
+              num_volume_device_scan_tries: 180
+              osapi_volume_workers: 8
+            backend_defaults:
+              image_volume_cache_enabled: true
+              powerflex_storage_pools: PD_1:SP_1
+              san_ip: <hidden>
+              san_login: <hidden>
+              san_password: <hidden>
+              suppress_requests_ssl_warnings: true
+              use_multipath_for_image_xfer: true
+              volume_driver: cinder.volume.drivers.dell_emc.powerflex.driver.PowerFlexDriver
+            cache:
+              memcache_pool_maxsize: 80
+            oslo_policy:
+              enforce_new_defaults: false
+            powerflex1:
+              volume_backend_name: powerflex1
+            powerflex2:
+              volume_backend_name: powerflex2
+          $GLANCE_API_CONF:
+            glance_store:
+              default_store: file
+          $NOVA_CONF:
+            libvirt:
+              volume_use_multipath: true
+        test-config:
+          $TEMPEST_CONFIG:
+            compute:
+              min_compute_nodes: '{{ groups[''compute''] | default([''controller''])
+                | length }}'
+            dell_driver:
+              driver: powerflex
+            validation:
+              run_validation: true
+              ssh_timeout: 600
+            volume:
+              build_timeout: 600
+              volume_size: 8
+              volume_size_extend: 8
+            volume-feature-enabled:
+              backup: true
+              consistency_group: true
+              extend_attached_encrypted_volume: true
+              extend_attached_volume: true
+              manage_snapshot: false
+              manage_volume: false
+              multi_backend: true
+              volume_revert: true
+      devstack_localrc:
+        ADMIN_PASSWORD: secretadmin
+        CINDER_ENABLED_BACKENDS: powerflex1,powerflex2
+        CINDER_ENFORCE_NEW_DEFAULTS: false
+        DATABASE_HOST: '{{ hostvars[''controller''][''nodepool''][''private_ipv4'']
+          }}'
+        DATABASE_PASSWORD: secretdatabase
+        DATABASE_TYPE: mysql
+        DEBUG_LIBVIRT_COREDUMPS: true
+        ENABLE_CHASSIS_AS_GW: true
+        ENABLE_SYSCTL_MEM_TUNING: true
+        ENABLE_SYSCTL_NET_TUNING: true
+        ENABLE_VOLUME_MULTIATTACH: true
+        ENABLE_ZSWAP: true
+        ENFORCE_NEW_DEFAULTS: false
+        ERROR_ON_CLONE: false
+        FIXED_RANGE: 10.1.0.0/20
+        FLOATING_RANGE: 172.24.5.0/24
+        GLANCE_LIMIT_IMAGE_SIZE_TOTAL: 10000
+        HOST_IP: '{{ hostvars[''controller''][''nodepool''][''private_ipv4''] }}'
+        IPV4_ADDRS_SAFE_TO_USE: 10.1.0.0/20
+        LIBVIRT_TYPE: '{{ devstack_libvirt_type | default("qemu") }}'
+        LOGFILE: /opt/stack/logs/devstacklog.txt
+        LOG_COLOR: false
+        NETWORK_GATEWAY: 10.1.0.1
+        NOVA_LIBVIRT_TB_CACHE_SIZE: 128
+        NOVA_VNC_ENABLED: true
+        NOVNC_FROM_PACKAGE: true
+        OVN_DBS_LOG_LEVEL: dbg
+        OVN_NATIVE_DHCP: true
+        PUBLIC_NETWORK_GATEWAY: 172.24.5.1
+        Q_AGENT: ovn
+        Q_ML2_PLUGIN_MECHANISM_DRIVERS: ovn
+        Q_ML2_PLUGIN_TYPE_DRIVERS: flat,geneve
+        RABBIT_HOST: '{{ hostvars[''controller''][''nodepool''][''private_ipv4'']
+          }}'
+        RABBIT_PASSWORD: secretrabbit
+        SERVICE_HOST: '{{ hostvars[''controller''][''nodepool''][''private_ipv4'']
+          }}'
+        SERVICE_PASSWORD: secretservice
+        SWIFT_HASH: 1234123412341234
+        SWIFT_REPLICAS: 1
+        SWIFT_START_ALL_SERVICES: false
+        TEMPEST_EXTEND_ATTACHED_VOLUME: true
+        TEMPEST_PLUGINS: cinder-tempest-plugin
+        TEMPEST_STORAGE_PROTOCOL: scaleio
+        TEMPEST_VOLUME_DRIVER: EMC
+        TEMPEST_VOLUME_VENDOR: Dell EMC
+        VERBOSE: true
+        VERBOSE_NO_TIMESTAMP: true
+      devstack_services:
+        base: false
+        c-api: true
+        c-bak: true
+        c-sch: true
+        c-vol: true
+        dstat: false
+        etcd3: true
+        file_tracker: true
+        g-api: true
+        horizon: false
+        key: true
+        memory_tracker: true
+        mysql: true
+        n-api: true
+        n-api-meta: true
+        n-cond: true
+        n-cpu: true
+        n-novnc: true
+        n-sch: true
+        openstack-cli-server: true
+        ovn-controller: true
+        ovn-northd: true
+        ovs-vswitchd: true
+        ovsdb-server: true
+        placement-api: true
+        q-ovn-agent: true
+        q-svc: true
+        rabbit: true
+        s-account: true
+        s-container: true
+        s-object: true
+        s-proxy: true
+        tempest: true
+        tls-proxy: true
+      extensions_to_txt:
+        auto: true
+        conf: true
+        localrc: true
+        log: true
+        stackenv: true
+        yaml: true
+        yml: true
+      mdm_ip: 10.234.185.135,10.234.185.136,10.234.185.137,10.234.185.138,10.234.185.139
+      nodepool:
+        az: nova
+        cloud: ci-cloud
+        external_id: 166c9037-fab3-44aa-bf40-7fd3290594d6
+        host_id: d05ece891cf88d86783ece846ab9fd2a0585014d55a1b2a74e7a59f5
+        interface_ip: 10.234.188.216
+        label: nodepool-noble
+        node_properties: {}
+        private_ipv4: 10.19.119.243
+        private_ipv6: null
+        provider: ci-cloud
+        public_ipv4: 10.234.188.216
+        public_ipv6: ''
+        region: null
+        slot: null
+      powerflex1_san_password: <hidden>
+      powerflex2_san_password: <hidden>
+      powerflex_sdc_deb: EMC-ScaleIO-sdc-5.2-0.208.Ubuntu.24.04.x86_64.deb
+      run_devstack: true
+      run_tempest_tests: true
+      tempest_concurrency: 4
+      tempest_exclude_regex: test_volume_migrate_attached.TestVolumeMigrateRetypeAttached|test_volume_swap_with_multiattach|test_volume_retype_multiattach
+      tempest_test_regex: 'volume|^cinder_tempest_plugin
+
+        '
+      test_results_stage_name: test_results
+      tox_envlist: all
+      zuul_copy_output:
+        /etc/ceph: logs
+        /etc/emc/scaleio/drv_cfg.txt: logs
+        /etc/glusterfs/glusterd.vol: logs
+        /etc/libvirt: logs
+        /etc/lvm: logs
+        /etc/resolv.conf: logs
+        /etc/sudoers: logs
+        /etc/sudoers.d: logs
+        /opt/emc/scaleio/openstack/connector.conf: logs
+        /var/log/ceph: logs
+        /var/log/glusterfs: logs
+        /var/log/libvirt: logs
+        /var/log/mysql: logs
+        /var/log/openvswitch: logs
+        /var/log/postgresql: logs
+        /var/log/rabbitmq: logs
+        /var/log/unbound.log: logs
+        '{{ devstack_base_dir }}/tempest/etc/accounts.yaml': logs
+        '{{ devstack_base_dir }}/tempest/etc/tempest.conf': logs
+        '{{ devstack_base_dir }}/tempest/tempest.log': logs
+        '{{ devstack_conf_dir }}/.localrc.auto': logs
+        '{{ devstack_conf_dir }}/.stackenv': logs
+        '{{ devstack_conf_dir }}/local.conf': logs
+        '{{ devstack_conf_dir }}/localrc': logs
+        '{{ devstack_full_log}}': logs
+        '{{ devstack_log_dir }}/devstacklog.txt': logs
+        '{{ devstack_log_dir }}/devstacklog.txt.summary': logs
+        '{{ devstack_log_dir }}/dstat-csv.log': logs
+        '{{ devstack_log_dir }}/qemu.coredump': logs
+        '{{ devstack_log_dir }}/tcpdump.pcap': logs
+        '{{ devstack_log_dir }}/tempest_result.txt': logs
+        '{{ devstack_log_dir }}/worlddump-latest.txt': logs
+        '{{ stage_dir }}/apache': logs
+        '{{ stage_dir }}/apache_config': logs
+        '{{ stage_dir }}/audit.log': logs
+        '{{ stage_dir }}/core': logs
+        '{{ stage_dir }}/deprecations.log': logs
+        '{{ stage_dir }}/df.txt': logs
+        '{{ stage_dir }}/dpkg-l.txt': logs
+        '{{ stage_dir }}/etc': logs
+        '{{ stage_dir }}/iptables.txt': logs
+        '{{ stage_dir }}/listen53.txt': logs
+        '{{ stage_dir }}/performance.json': logs
+        '{{ stage_dir }}/pip2-freeze.txt': logs
+        '{{ stage_dir }}/pip3-freeze.txt': logs
+        '{{ stage_dir }}/rpm-qa.txt': logs
+        '{{ stage_dir }}/services.txt': logs
+        '{{ stage_dir }}/stackviz': logs
+        '{{ stage_dir }}/verify_tempest_conf.log': logs
+        '{{ stage_dir }}/{{ test_results_stage_name }}.html': logs
+        '{{ stage_dir }}/{{ test_results_stage_name }}.subunit': logs
+  vars:
+    configure_swap_size: 8192
+    devstack_local_conf:
+      post-config:
+        $CINDER_CONF:
+          DEFAULT:
+            num_volume_device_scan_tries: 180
+            osapi_volume_workers: 8
+          backend_defaults:
+            image_volume_cache_enabled: true
+            powerflex_storage_pools: PD_1:SP_1
+            san_ip: <hidden>
+            san_login: <hidden>
+            san_password: <hidden>
+            suppress_requests_ssl_warnings: true
+            use_multipath_for_image_xfer: true
+            volume_driver: cinder.volume.drivers.dell_emc.powerflex.driver.PowerFlexDriver
+          cache:
+            memcache_pool_maxsize: 80
+          oslo_policy:
+            enforce_new_defaults: false
+          powerflex1:
+            volume_backend_name: powerflex1
+          powerflex2:
+            volume_backend_name: powerflex2
+        $GLANCE_API_CONF:
+          glance_store:
+            default_store: file
+        $NOVA_CONF:
+          libvirt:
+            volume_use_multipath: true
+      test-config:
+        $TEMPEST_CONFIG:
+          compute:
+            min_compute_nodes: '{{ groups[''compute''] | default([''controller''])
+              | length }}'
+          dell_driver:
+            driver: powerflex
+          validation:
+            run_validation: true
+            ssh_timeout: 600
+          volume:
+            build_timeout: 600
+            volume_size: 8
+            volume_size_extend: 8
+          volume-feature-enabled:
+            backup: true
+            consistency_group: true
+            extend_attached_encrypted_volume: true
+            extend_attached_volume: true
+            manage_snapshot: false
+            manage_volume: false
+            multi_backend: true
+            volume_revert: true
+    devstack_localrc:
+      ADMIN_PASSWORD: secretadmin
+      CINDER_ENABLED_BACKENDS: powerflex1,powerflex2
+      CINDER_ENFORCE_NEW_DEFAULTS: false
+      DATABASE_HOST: '{{ hostvars[''controller''][''nodepool''][''private_ipv4'']
+        }}'
+      DATABASE_PASSWORD: secretdatabase
+      DATABASE_TYPE: mysql
+      DEBUG_LIBVIRT_COREDUMPS: true
+      ENABLE_CHASSIS_AS_GW: true
+      ENABLE_SYSCTL_MEM_TUNING: true
+      ENABLE_SYSCTL_NET_TUNING: true
+      ENABLE_VOLUME_MULTIATTACH: true
+      ENABLE_ZSWAP: true
+      ENFORCE_NEW_DEFAULTS: false
+      ERROR_ON_CLONE: false
+      FIXED_RANGE: 10.1.0.0/20
+      FLOATING_RANGE: 172.24.5.0/24
+      GLANCE_LIMIT_IMAGE_SIZE_TOTAL: 10000
+      HOST_IP: '{{ hostvars[''controller''][''nodepool''][''private_ipv4''] }}'
+      IPV4_ADDRS_SAFE_TO_USE: 10.1.0.0/20
+      LIBVIRT_TYPE: '{{ devstack_libvirt_type | default("qemu") }}'
+      LOGFILE: /opt/stack/logs/devstacklog.txt
+      LOG_COLOR: false
+      NETWORK_GATEWAY: 10.1.0.1
+      NOVA_LIBVIRT_TB_CACHE_SIZE: 128
+      NOVA_VNC_ENABLED: true
+      NOVNC_FROM_PACKAGE: true
+      OVN_DBS_LOG_LEVEL: dbg
+      OVN_NATIVE_DHCP: true
+      PUBLIC_NETWORK_GATEWAY: 172.24.5.1
+      Q_AGENT: ovn
+      Q_ML2_PLUGIN_MECHANISM_DRIVERS: ovn
+      Q_ML2_PLUGIN_TYPE_DRIVERS: flat,geneve
+      RABBIT_HOST: '{{ hostvars[''controller''][''nodepool''][''private_ipv4''] }}'
+      RABBIT_PASSWORD: secretrabbit
+      SERVICE_HOST: '{{ hostvars[''controller''][''nodepool''][''private_ipv4''] }}'
+      SERVICE_PASSWORD: secretservice
+      SWIFT_HASH: 1234123412341234
+      SWIFT_REPLICAS: 1
+      SWIFT_START_ALL_SERVICES: false
+      TEMPEST_EXTEND_ATTACHED_VOLUME: true
+      TEMPEST_PLUGINS: cinder-tempest-plugin
+      TEMPEST_STORAGE_PROTOCOL: scaleio
+      TEMPEST_VOLUME_DRIVER: EMC
+      TEMPEST_VOLUME_VENDOR: Dell EMC
+      VERBOSE: true
+      VERBOSE_NO_TIMESTAMP: true
+    devstack_services:
+      base: false
+      c-api: true
+      c-bak: true
+      c-sch: true
+      c-vol: true
+      dstat: false
+      etcd3: true
+      file_tracker: true
+      g-api: true
+      horizon: false
+      key: true
+      memory_tracker: true
+      mysql: true
+      n-api: true
+      n-api-meta: true
+      n-cond: true
+      n-cpu: true
+      n-novnc: true
+      n-sch: true
+      openstack-cli-server: true
+      ovn-controller: true
+      ovn-northd: true
+      ovs-vswitchd: true
+      ovsdb-server: true
+      placement-api: true
+      q-ovn-agent: true
+      q-svc: true
+      rabbit: true
+      s-account: true
+      s-container: true
+      s-object: true
+      s-proxy: true
+      tempest: true
+      tls-proxy: true
+    extensions_to_txt:
+      auto: true
+      conf: true
+      localrc: true
+      log: true
+      stackenv: true
+      yaml: true
+      yml: true
+    mdm_ip: 10.234.185.135,10.234.185.136,10.234.185.137,10.234.185.138,10.234.185.139
+    powerflex1_san_password: <hidden>
+    powerflex2_san_password: <hidden>
+    powerflex_sdc_deb: EMC-ScaleIO-sdc-5.2-0.208.Ubuntu.24.04.x86_64.deb
+    run_devstack: true
+    run_tempest_tests: true
+    tempest_concurrency: 4
+    tempest_exclude_regex: test_volume_migrate_attached.TestVolumeMigrateRetypeAttached|test_volume_swap_with_multiattach|test_volume_retype_multiattach
+    tempest_test_regex: 'volume|^cinder_tempest_plugin
+
+      '
+    test_results_stage_name: test_results
+    tox_envlist: all
+    zuul:
+      _inheritance_path:
+      - '<Job dell-base branches: None source: zuul-config/zuul.d/jobs/common.yaml@master#1>'
+      - '<Job devstack-base branches: None source: zuul-config/zuul.d/jobs/common.yaml@master#23>'
+      - '<Job devstack-minimal branches: None source: zuul-config/zuul.d/jobs/common.yaml@master#128>'
+      - '<Job devstack branches: None source: zuul-config/zuul.d/jobs/common.yaml@master#154>'
+      - '<Job devstack-tempest branches: None source: zuul-config/zuul.d/jobs/common.yaml@master#290>'
+      - '<Job devstack-cinder-plugin-tempest-base branches: None source: zuul-config/zuul.d/jobs/common.yaml@master#333>'
+      - '<Job powerflex-cinder-base branches: None source: zuul-config/zuul.d/jobs/powerflex.yaml@master#1>'
+      - '<Job powerflex-v5-cinder-tempest branches: None source: zuul-config/zuul.d/jobs/powerflex.yaml@master#73>'
+      - '<Job powerflex-v5-cinder-tempest branches: {MatchAny:{BranchMatcher:^(master|stable/.*)$}}
+        source: zuul-config/zuul.d/projects.yaml@master#22>'
+      ansible_version: '9'
+      attempts: 1
+      branch: stable/2026.1
+      build: 68be12f7398f42eabd48b5bb12783360
+      build_refs:
+      - branch: stable/2026.1
+        change: '1017955'
+        change_message: "DNM: Test Powerflex driver fixes together on 2026.1\n\nThis
+          is a test in upstream some Powerflex driver fixes.\nWe do not intend to
+          merge it.\n\nThis is a squash of the following commits:\n* 24a0db57e Dell
+          PowerFlex: add NVMe-TCP support\n* 63dc4c47e Dell PowerFlex : Fix multiple
+          broken functions\n* a2a8f9546 Dell PowerFlex: Handle missing errorCode in
+          NVMe-oF REST error responses\n* c030919d3 Dell PowerFlex Driver: Fix NVMe/TCP
+          host creation with long host names\n\nDell PowerFlex: add NVMe-TCP support\n\nThis
+          patch adds NVMe-TCP support in Dell PowerFlex driver.\n\nImplements: blueprint
+          dell-powerflex-nvmeof\nChange-Id: Ic22add411b594d90d12b94e85055a33db40c197d\nSigned-off-by:
+          Yian Zong <yian.zong@dell.com>\n(cherry picked from commit 24a0db57e9c665dc3c23ee7c6195c42e3fae06d6)\n\nDell
+          PowerFlex : Fix multiple broken functions\n\nPowerFlex 5.0 introduced significant
+          API structural\nchanges that impacted multiple Cinder driver workflows,\nresulting
+          in failures across driver initialization,\nvolume creation, snapshot operations,
+          source based\nprovisioning, backup handling pertaining to EC gentype.\n\nThis
+          patch fixes these functionalities pertaining\nto PowerFlex 5.0\n\nCloses-Bug:
+          #2139336\nSigned-off-by: Abhishek Gupta <Abhishek_Gupta14@Dell.com>\nChange-Id:
+          I746343e8f9f4728a26fc753ba5189ca822493df6\n(cherry picked from commit 63dc4c47e2995c786073efc8929479bf63cb2c15)\n\nDell
+          PowerFlex: Handle missing errorCode in NVMe-oF REST error responses\n\nRemove
+          redundant \"errorCode\" in response checks from query_system_nqn,\nquery_sdts,
+          query_hosts, and create_nvme_host methods. This ensures\nerrors are properly
+          raised even when the response does not contain an\nerrorCode field, making
+          error handling more robust.\n\nFollow up to https://review.opendev.org/c/openstack/cinder/+/912058\n\nChange-Id:
+          I151ebb3e74826cc65829a12599ec00e0bb808168\nSigned-off-by: Nilesh Thathagar
+          <nilesh.thathagar@dell.com>\n(cherry picked from commit a2a8f9546fa60bb42e3a62ada2914553ab0e42c0)\n\nDell
+          PowerFlex Driver: Fix NVMe/TCP host creation with long host names\n\nPowerFlex
+          has a 31-character limit for host names. When attaching\nvolumes via NVMe/TCP,
+          host names exceeding this limit caused the\nREST API to fail with \"The
+          given name exceeds the allowed length of\n31 characters.\"\n\nThis fix adds
+          a _truncate_host_name method that returns the name\nunchanged if it's \u2264
+          31 characters. Otherwise, it truncates the name\nand appends an 8-character
+          MD5 hash suffix to preserve uniqueness\nwhile staying within the limit.
+          The method is deterministic \u2014 same\ninput always produces the same
+          output.\n\nThe method is called in _create_host_if_not_exist before creating\nthe
+          NVMe host. Unit tests cover short names, exact-limit names,\nlong names,
+          determinism, and uniqueness.\n\nCloses-Bug: #2160063\nChange-Id: I47111f4b3c196bef05fe7bdd649f1f3f29948c00\nSigned-off-by:
+          Nilesh Thathagar <nilesh.thathagar@dell.com>\n(cherry picked from commit
+          c030919d33b6af390b79d5aebc39d5434eaabdc1)\nSigned-off-by: lajoskatona <lajos.katona@est.tech>\n"
+        change_url: https://review.opendev.org/c/openstack/cinder/+/1017955
+        commit_id: 737fc9c41eaf75668121c11ac680ae615cddbd40
+        patchset: '1'
+        project:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/cinder
+          name: openstack/cinder
+          short_name: cinder
+        src_dir: src/opendev.org/openstack/cinder
+        topic: dnm_powerflex_backport_test
+      buildset: 3abe3487e2bd444ab6f37d05a4bdeed4
+      buildset_refs:
+      - branch: stable/2026.1
+        change: '1017955'
+        change_message: "DNM: Test Powerflex driver fixes together on 2026.1\n\nThis
+          is a test in upstream some Powerflex driver fixes.\nWe do not intend to
+          merge it.\n\nThis is a squash of the following commits:\n* 24a0db57e Dell
+          PowerFlex: add NVMe-TCP support\n* 63dc4c47e Dell PowerFlex : Fix multiple
+          broken functions\n* a2a8f9546 Dell PowerFlex: Handle missing errorCode in
+          NVMe-oF REST error responses\n* c030919d3 Dell PowerFlex Driver: Fix NVMe/TCP
+          host creation with long host names\n\nDell PowerFlex: add NVMe-TCP support\n\nThis
+          patch adds NVMe-TCP support in Dell PowerFlex driver.\n\nImplements: blueprint
+          dell-powerflex-nvmeof\nChange-Id: Ic22add411b594d90d12b94e85055a33db40c197d\nSigned-off-by:
+          Yian Zong <yian.zong@dell.com>\n(cherry picked from commit 24a0db57e9c665dc3c23ee7c6195c42e3fae06d6)\n\nDell
+          PowerFlex : Fix multiple broken functions\n\nPowerFlex 5.0 introduced significant
+          API structural\nchanges that impacted multiple Cinder driver workflows,\nresulting
+          in failures across driver initialization,\nvolume creation, snapshot operations,
+          source based\nprovisioning, backup handling pertaining to EC gentype.\n\nThis
+          patch fixes these functionalities pertaining\nto PowerFlex 5.0\n\nCloses-Bug:
+          #2139336\nSigned-off-by: Abhishek Gupta <Abhishek_Gupta14@Dell.com>\nChange-Id:
+          I746343e8f9f4728a26fc753ba5189ca822493df6\n(cherry picked from commit 63dc4c47e2995c786073efc8929479bf63cb2c15)\n\nDell
+          PowerFlex: Handle missing errorCode in NVMe-oF REST error responses\n\nRemove
+          redundant \"errorCode\" in response checks from query_system_nqn,\nquery_sdts,
+          query_hosts, and create_nvme_host methods. This ensures\nerrors are properly
+          raised even when the response does not contain an\nerrorCode field, making
+          error handling more robust.\n\nFollow up to https://review.opendev.org/c/openstack/cinder/+/912058\n\nChange-Id:
+          I151ebb3e74826cc65829a12599ec00e0bb808168\nSigned-off-by: Nilesh Thathagar
+          <nilesh.thathagar@dell.com>\n(cherry picked from commit a2a8f9546fa60bb42e3a62ada2914553ab0e42c0)\n\nDell
+          PowerFlex Driver: Fix NVMe/TCP host creation with long host names\n\nPowerFlex
+          has a 31-character limit for host names. When attaching\nvolumes via NVMe/TCP,
+          host names exceeding this limit caused the\nREST API to fail with \"The
+          given name exceeds the allowed length of\n31 characters.\"\n\nThis fix adds
+          a _truncate_host_name method that returns the name\nunchanged if it's \u2264
+          31 characters. Otherwise, it truncates the name\nand appends an 8-character
+          MD5 hash suffix to preserve uniqueness\nwhile staying within the limit.
+          The method is deterministic \u2014 same\ninput always produces the same
+          output.\n\nThe method is called in _create_host_if_not_exist before creating\nthe
+          NVMe host. Unit tests cover short names, exact-limit names,\nlong names,
+          determinism, and uniqueness.\n\nCloses-Bug: #2160063\nChange-Id: I47111f4b3c196bef05fe7bdd649f1f3f29948c00\nSigned-off-by:
+          Nilesh Thathagar <nilesh.thathagar@dell.com>\n(cherry picked from commit
+          c030919d33b6af390b79d5aebc39d5434eaabdc1)\nSigned-off-by: lajoskatona <lajos.katona@est.tech>\n"
+        change_url: https://review.opendev.org/c/openstack/cinder/+/1017955
+        commit_id: 737fc9c41eaf75668121c11ac680ae615cddbd40
+        patchset: '1'
+        project:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/cinder
+          name: openstack/cinder
+          short_name: cinder
+        src_dir: src/opendev.org/openstack/cinder
+        topic: dnm_powerflex_backport_test
+      change: '1017955'
+      change_message: "DNM: Test Powerflex driver fixes together on 2026.1\n\nThis
+        is a test in upstream some Powerflex driver fixes.\nWe do not intend to merge
+        it.\n\nThis is a squash of the following commits:\n* 24a0db57e Dell PowerFlex:
+        add NVMe-TCP support\n* 63dc4c47e Dell PowerFlex : Fix multiple broken functions\n*
+        a2a8f9546 Dell PowerFlex: Handle missing errorCode in NVMe-oF REST error responses\n*
+        c030919d3 Dell PowerFlex Driver: Fix NVMe/TCP host creation with long host
+        names\n\nDell PowerFlex: add NVMe-TCP support\n\nThis patch adds NVMe-TCP
+        support in Dell PowerFlex driver.\n\nImplements: blueprint dell-powerflex-nvmeof\nChange-Id:
+        Ic22add411b594d90d12b94e85055a33db40c197d\nSigned-off-by: Yian Zong <yian.zong@dell.com>\n(cherry
+        picked from commit 24a0db57e9c665dc3c23ee7c6195c42e3fae06d6)\n\nDell PowerFlex
+        : Fix multiple broken functions\n\nPowerFlex 5.0 introduced significant API
+        structural\nchanges that impacted multiple Cinder driver workflows,\nresulting
+        in failures across driver initialization,\nvolume creation, snapshot operations,
+        source based\nprovisioning, backup handling pertaining to EC gentype.\n\nThis
+        patch fixes these functionalities pertaining\nto PowerFlex 5.0\n\nCloses-Bug:
+        #2139336\nSigned-off-by: Abhishek Gupta <Abhishek_Gupta14@Dell.com>\nChange-Id:
+        I746343e8f9f4728a26fc753ba5189ca822493df6\n(cherry picked from commit 63dc4c47e2995c786073efc8929479bf63cb2c15)\n\nDell
+        PowerFlex: Handle missing errorCode in NVMe-oF REST error responses\n\nRemove
+        redundant \"errorCode\" in response checks from query_system_nqn,\nquery_sdts,
+        query_hosts, and create_nvme_host methods. This ensures\nerrors are properly
+        raised even when the response does not contain an\nerrorCode field, making
+        error handling more robust.\n\nFollow up to https://review.opendev.org/c/openstack/cinder/+/912058\n\nChange-Id:
+        I151ebb3e74826cc65829a12599ec00e0bb808168\nSigned-off-by: Nilesh Thathagar
+        <nilesh.thathagar@dell.com>\n(cherry picked from commit a2a8f9546fa60bb42e3a62ada2914553ab0e42c0)\n\nDell
+        PowerFlex Driver: Fix NVMe/TCP host creation with long host names\n\nPowerFlex
+        has a 31-character limit for host names. When attaching\nvolumes via NVMe/TCP,
+        host names exceeding this limit caused the\nREST API to fail with \"The given
+        name exceeds the allowed length of\n31 characters.\"\n\nThis fix adds a _truncate_host_name
+        method that returns the name\nunchanged if it's \u2264 31 characters. Otherwise,
+        it truncates the name\nand appends an 8-character MD5 hash suffix to preserve
+        uniqueness\nwhile staying within the limit. The method is deterministic \u2014
+        same\ninput always produces the same output.\n\nThe method is called in _create_host_if_not_exist
+        before creating\nthe NVMe host. Unit tests cover short names, exact-limit
+        names,\nlong names, determinism, and uniqueness.\n\nCloses-Bug: #2160063\nChange-Id:
+        I47111f4b3c196bef05fe7bdd649f1f3f29948c00\nSigned-off-by: Nilesh Thathagar
+        <nilesh.thathagar@dell.com>\n(cherry picked from commit c030919d33b6af390b79d5aebc39d5434eaabdc1)\nSigned-off-by:
+        lajoskatona <lajos.katona@est.tech>\n"
+      change_url: https://review.opendev.org/c/openstack/cinder/+/1017955
+      child_jobs: []
+      commit_id: 737fc9c41eaf75668121c11ac680ae615cddbd40
+      event_id: b7eceb9482634a318074af7344760bcd
+      executor:
+        hostname: b82b0a36b7a2
+        inventory_file: /var/lib/zuul/builds/68be12f7398f42eabd48b5bb12783360/ansible/inventory.yaml
+        log_root: /var/lib/zuul/builds/68be12f7398f42eabd48b5bb12783360/work/logs
+        result_data_file: /var/lib/zuul/builds/68be12f7398f42eabd48b5bb12783360/work/results.json
+        src_root: /var/lib/zuul/builds/68be12f7398f42eabd48b5bb12783360/work/src
+        work_root: /var/lib/zuul/builds/68be12f7398f42eabd48b5bb12783360/work
+      include_vars: []
+      items:
+      - branch: stable/2026.1
+        change: '1017955'
+        change_message: "DNM: Test Powerflex driver fixes together on 2026.1\n\nThis
+          is a test in upstream some Powerflex driver fixes.\nWe do not intend to
+          merge it.\n\nThis is a squash of the following commits:\n* 24a0db57e Dell
+          PowerFlex: add NVMe-TCP support\n* 63dc4c47e Dell PowerFlex : Fix multiple
+          broken functions\n* a2a8f9546 Dell PowerFlex: Handle missing errorCode in
+          NVMe-oF REST error responses\n* c030919d3 Dell PowerFlex Driver: Fix NVMe/TCP
+          host creation with long host names\n\nDell PowerFlex: add NVMe-TCP support\n\nThis
+          patch adds NVMe-TCP support in Dell PowerFlex driver.\n\nImplements: blueprint
+          dell-powerflex-nvmeof\nChange-Id: Ic22add411b594d90d12b94e85055a33db40c197d\nSigned-off-by:
+          Yian Zong <yian.zong@dell.com>\n(cherry picked from commit 24a0db57e9c665dc3c23ee7c6195c42e3fae06d6)\n\nDell
+          PowerFlex : Fix multiple broken functions\n\nPowerFlex 5.0 introduced significant
+          API structural\nchanges that impacted multiple Cinder driver workflows,\nresulting
+          in failures across driver initialization,\nvolume creation, snapshot operations,
+          source based\nprovisioning, backup handling pertaining to EC gentype.\n\nThis
+          patch fixes these functionalities pertaining\nto PowerFlex 5.0\n\nCloses-Bug:
+          #2139336\nSigned-off-by: Abhishek Gupta <Abhishek_Gupta14@Dell.com>\nChange-Id:
+          I746343e8f9f4728a26fc753ba5189ca822493df6\n(cherry picked from commit 63dc4c47e2995c786073efc8929479bf63cb2c15)\n\nDell
+          PowerFlex: Handle missing errorCode in NVMe-oF REST error responses\n\nRemove
+          redundant \"errorCode\" in response checks from query_system_nqn,\nquery_sdts,
+          query_hosts, and create_nvme_host methods. This ensures\nerrors are properly
+          raised even when the response does not contain an\nerrorCode field, making
+          error handling more robust.\n\nFollow up to https://review.opendev.org/c/openstack/cinder/+/912058\n\nChange-Id:
+          I151ebb3e74826cc65829a12599ec00e0bb808168\nSigned-off-by: Nilesh Thathagar
+          <nilesh.thathagar@dell.com>\n(cherry picked from commit a2a8f9546fa60bb42e3a62ada2914553ab0e42c0)\n\nDell
+          PowerFlex Driver: Fix NVMe/TCP host creation with long host names\n\nPowerFlex
+          has a 31-character limit for host names. When attaching\nvolumes via NVMe/TCP,
+          host names exceeding this limit caused the\nREST API to fail with \"The
+          given name exceeds the allowed length of\n31 characters.\"\n\nThis fix adds
+          a _truncate_host_name method that returns the name\nunchanged if it's \u2264
+          31 characters. Otherwise, it truncates the name\nand appends an 8-character
+          MD5 hash suffix to preserve uniqueness\nwhile staying within the limit.
+          The method is deterministic \u2014 same\ninput always produces the same
+          output.\n\nThe method is called in _create_host_if_not_exist before creating\nthe
+          NVMe host. Unit tests cover short names, exact-limit names,\nlong names,
+          determinism, and uniqueness.\n\nCloses-Bug: #2160063\nChange-Id: I47111f4b3c196bef05fe7bdd649f1f3f29948c00\nSigned-off-by:
+          Nilesh Thathagar <nilesh.thathagar@dell.com>\n(cherry picked from commit
+          c030919d33b6af390b79d5aebc39d5434eaabdc1)\nSigned-off-by: lajoskatona <lajos.katona@est.tech>\n"
+        change_url: https://review.opendev.org/c/openstack/cinder/+/1017955
+        commit_id: 737fc9c41eaf75668121c11ac680ae615cddbd40
+        patchset: '1'
+        project:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/cinder
+          name: openstack/cinder
+          short_name: cinder
+          src_dir: src/opendev.org/openstack/cinder
+        topic: dnm_powerflex_backport_test
+      job: powerflex-v5-cinder-tempest
+      jobtags: []
+      max_attempts: 3
+      message: RE5NOiBUZXN0IFBvd2VyZmxleCBkcml2ZXIgZml4ZXMgdG9nZXRoZXIgb24gMjAyNi4xCgpUaGlzIGlzIGEgdGVzdCBpbiB1cHN0cmVhbSBzb21lIFBvd2VyZmxleCBkcml2ZXIgZml4ZXMuCldlIGRvIG5vdCBpbnRlbmQgdG8gbWVyZ2UgaXQuCgpUaGlzIGlzIGEgc3F1YXNoIG9mIHRoZSBmb2xsb3dpbmcgY29tbWl0czoKKiAyNGEwZGI1N2UgRGVsbCBQb3dlckZsZXg6IGFkZCBOVk1lLVRDUCBzdXBwb3J0CiogNjNkYzRjNDdlIERlbGwgUG93ZXJGbGV4IDogRml4IG11bHRpcGxlIGJyb2tlbiBmdW5jdGlvbnMKKiBhMmE4Zjk1NDYgRGVsbCBQb3dlckZsZXg6IEhhbmRsZSBtaXNzaW5nIGVycm9yQ29kZSBpbiBOVk1lLW9GIFJFU1QgZXJyb3IgcmVzcG9uc2VzCiogYzAzMDkxOWQzIERlbGwgUG93ZXJGbGV4IERyaXZlcjogRml4IE5WTWUvVENQIGhvc3QgY3JlYXRpb24gd2l0aCBsb25nIGhvc3QgbmFtZXMKCkRlbGwgUG93ZXJGbGV4OiBhZGQgTlZNZS1UQ1Agc3VwcG9ydAoKVGhpcyBwYXRjaCBhZGRzIE5WTWUtVENQIHN1cHBvcnQgaW4gRGVsbCBQb3dlckZsZXggZHJpdmVyLgoKSW1wbGVtZW50czogYmx1ZXByaW50IGRlbGwtcG93ZXJmbGV4LW52bWVvZgpDaGFuZ2UtSWQ6IEljMjJhZGQ0MTFiNTk0ZDkwZDEyYjk0ZTg1MDU1YTMzZGI0MGMxOTdkClNpZ25lZC1vZmYtYnk6IFlpYW4gWm9uZyA8eWlhbi56b25nQGRlbGwuY29tPgooY2hlcnJ5IHBpY2tlZCBmcm9tIGNvbW1pdCAyNGEwZGI1N2U5YzY2NWRjM2MyM2VlN2M2MTk1YzQyZTNmYWUwNmQ2KQoKRGVsbCBQb3dlckZsZXggOiBGaXggbXVsdGlwbGUgYnJva2VuIGZ1bmN0aW9ucwoKUG93ZXJGbGV4IDUuMCBpbnRyb2R1Y2VkIHNpZ25pZmljYW50IEFQSSBzdHJ1Y3R1cmFsCmNoYW5nZXMgdGhhdCBpbXBhY3RlZCBtdWx0aXBsZSBDaW5kZXIgZHJpdmVyIHdvcmtmbG93cywKcmVzdWx0aW5nIGluIGZhaWx1cmVzIGFjcm9zcyBkcml2ZXIgaW5pdGlhbGl6YXRpb24sCnZvbHVtZSBjcmVhdGlvbiwgc25hcHNob3Qgb3BlcmF0aW9ucywgc291cmNlIGJhc2VkCnByb3Zpc2lvbmluZywgYmFja3VwIGhhbmRsaW5nIHBlcnRhaW5pbmcgdG8gRUMgZ2VudHlwZS4KClRoaXMgcGF0Y2ggZml4ZXMgdGhlc2UgZnVuY3Rpb25hbGl0aWVzIHBlcnRhaW5pbmcKdG8gUG93ZXJGbGV4IDUuMAoKQ2xvc2VzLUJ1ZzogIzIxMzkzMzYKU2lnbmVkLW9mZi1ieTogQWJoaXNoZWsgR3VwdGEgPEFiaGlzaGVrX0d1cHRhMTRARGVsbC5jb20+CkNoYW5nZS1JZDogSTc0NjM0M2U4ZjlmNDcyOGEyNmZjNzUzYmE1MTg5Y2E4MjI0OTNkZjYKKGNoZXJyeSBwaWNrZWQgZnJvbSBjb21taXQgNjNkYzRjNDdlMjk5NWM3ODYwNzNlZmM4OTI5NDc5YmY2M2NiMmMxNSkKCkRlbGwgUG93ZXJGbGV4OiBIYW5kbGUgbWlzc2luZyBlcnJvckNvZGUgaW4gTlZNZS1vRiBSRVNUIGVycm9yIHJlc3BvbnNlcwoKUmVtb3ZlIHJlZHVuZGFudCAiZXJyb3JDb2RlIiBpbiByZXNwb25zZSBjaGVja3MgZnJvbSBxdWVyeV9zeXN0ZW1fbnFuLApxdWVyeV9zZHRzLCBxdWVyeV9ob3N0cywgYW5kIGNyZWF0ZV9udm1lX2hvc3QgbWV0aG9kcy4gVGhpcyBlbnN1cmVzCmVycm9ycyBhcmUgcHJvcGVybHkgcmFpc2VkIGV2ZW4gd2hlbiB0aGUgcmVzcG9uc2UgZG9lcyBub3QgY29udGFpbiBhbgplcnJvckNvZGUgZmllbGQsIG1ha2luZyBlcnJvciBoYW5kbGluZyBtb3JlIHJvYnVzdC4KCkZvbGxvdyB1cCB0byBodHRwczovL3Jldmlldy5vcGVuZGV2Lm9yZy9jL29wZW5zdGFjay9jaW5kZXIvKy85MTIwNTgKCkNoYW5nZS1JZDogSTE1MWViYjNlNzQ4MjZjYzY1ODI5YTEyNTk5ZWMwMGUwYmI4MDgxNjgKU2lnbmVkLW9mZi1ieTogTmlsZXNoIFRoYXRoYWdhciA8bmlsZXNoLnRoYXRoYWdhckBkZWxsLmNvbT4KKGNoZXJyeSBwaWNrZWQgZnJvbSBjb21taXQgYTJhOGY5NTQ2ZmE2MGJiNDJlM2E2MmFkYTI5MTQ1NTNhYjBlNDJjMCkKCkRlbGwgUG93ZXJGbGV4IERyaXZlcjogRml4IE5WTWUvVENQIGhvc3QgY3JlYXRpb24gd2l0aCBsb25nIGhvc3QgbmFtZXMKClBvd2VyRmxleCBoYXMgYSAzMS1jaGFyYWN0ZXIgbGltaXQgZm9yIGhvc3QgbmFtZXMuIFdoZW4gYXR0YWNoaW5nCnZvbHVtZXMgdmlhIE5WTWUvVENQLCBob3N0IG5hbWVzIGV4Y2VlZGluZyB0aGlzIGxpbWl0IGNhdXNlZCB0aGUKUkVTVCBBUEkgdG8gZmFpbCB3aXRoICJUaGUgZ2l2ZW4gbmFtZSBleGNlZWRzIHRoZSBhbGxvd2VkIGxlbmd0aCBvZgozMSBjaGFyYWN0ZXJzLiIKClRoaXMgZml4IGFkZHMgYSBfdHJ1bmNhdGVfaG9zdF9uYW1lIG1ldGhvZCB0aGF0IHJldHVybnMgdGhlIG5hbWUKdW5jaGFuZ2VkIGlmIGl0J3Mg4omkIDMxIGNoYXJhY3RlcnMuIE90aGVyd2lzZSwgaXQgdHJ1bmNhdGVzIHRoZSBuYW1lCmFuZCBhcHBlbmRzIGFuIDgtY2hhcmFjdGVyIE1ENSBoYXNoIHN1ZmZpeCB0byBwcmVzZXJ2ZSB1bmlxdWVuZXNzCndoaWxlIHN0YXlpbmcgd2l0aGluIHRoZSBsaW1pdC4gVGhlIG1ldGhvZCBpcyBkZXRlcm1pbmlzdGljIOKAlCBzYW1lCmlucHV0IGFsd2F5cyBwcm9kdWNlcyB0aGUgc2FtZSBvdXRwdXQuCgpUaGUgbWV0aG9kIGlzIGNhbGxlZCBpbiBfY3JlYXRlX2hvc3RfaWZfbm90X2V4aXN0IGJlZm9yZSBjcmVhdGluZwp0aGUgTlZNZSBob3N0LiBVbml0IHRlc3RzIGNvdmVyIHNob3J0IG5hbWVzLCBleGFjdC1saW1pdCBuYW1lcywKbG9uZyBuYW1lcywgZGV0ZXJtaW5pc20sIGFuZCB1bmlxdWVuZXNzLgoKQ2xvc2VzLUJ1ZzogIzIxNjAwNjMKQ2hhbmdlLUlkOiBJNDcxMTFmNGIzYzE5NmJlZjA1ZmU3YmRkNjQ5ZjFmM2YyOTk0OGMwMApTaWduZWQtb2ZmLWJ5OiBOaWxlc2ggVGhhdGhhZ2FyIDxuaWxlc2gudGhhdGhhZ2FyQGRlbGwuY29tPgooY2hlcnJ5IHBpY2tlZCBmcm9tIGNvbW1pdCBjMDMwOTE5ZDMzYjZhZjM5MGI3OWQ1YWViYzM5ZDU0MzRlYWFiZGMxKQpTaWduZWQtb2ZmLWJ5OiBsYWpvc2thdG9uYSA8bGFqb3Mua2F0b25hQGVzdC50ZWNoPgo=
+      patchset: '1'
+      pipeline: dell-emc-powerflex-v5-ci-check
+      playbook_context:
+        playbook_projects:
+          trusted/project_0/gerrit/zuul-config:
+            canonical_name: gerrit/zuul-config
+            checkout: master
+            commit: 0bc8bfc2ed08c3e1ede5f7f8d37b5f2df845f5a7
+          trusted/project_1/opendev.org/zuul/zuul-jobs:
+            canonical_name: opendev.org/zuul/zuul-jobs
+            checkout: master
+            commit: b60ad240acf9cce0d881b00126d584a14ea75e42
+          trusted/project_2/opendev.org/openstack/openstack-zuul-jobs:
+            canonical_name: opendev.org/openstack/openstack-zuul-jobs
+            checkout: master
+            commit: 4c1657533551f94b1652fa8ddbd9d689d8b090db
+        playbooks:
+        - path: trusted/project_0/gerrit/zuul-config/playbooks/devstack-tempest.yaml
+          roles:
+          - checkout: master
+            checkout_description: project default branch
+            link_name: ansible/playbook_0/role_0/openstack-zuul-jobs
+            link_target: trusted/project_2/opendev.org/openstack/openstack-zuul-jobs
+            role_path: ansible/playbook_0/role_0/openstack-zuul-jobs/roles
+          - checkout: master
+            checkout_description: playbook branch
+            link_name: ansible/playbook_0/role_1/zuul-config
+            link_target: trusted/project_0/gerrit/zuul-config
+            role_path: ansible/playbook_0/role_1/zuul-config/roles
+          - checkout: master
+            checkout_description: project default branch
+            link_name: ansible/playbook_0/role_2/zuul-jobs
+            link_target: trusted/project_1/opendev.org/zuul/zuul-jobs
+            role_path: ansible/playbook_0/role_2/zuul-jobs/roles
+      post_review: false
+      project:
+        canonical_hostname: opendev.org
+        canonical_name: opendev.org/openstack/cinder
+        name: openstack/cinder
+        short_name: cinder
+        src_dir: src/opendev.org/openstack/cinder
+      projects:
+        opendev.org/openstack/cinder:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/cinder
+          checkout: stable/2026.1
+          checkout_description: zuul branch
+          commit: 737fc9c41eaf75668121c11ac680ae615cddbd40
+          name: openstack/cinder
+          required: true
+          short_name: cinder
+          src_dir: src/opendev.org/openstack/cinder
+        opendev.org/openstack/cinder-tempest-plugin:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/cinder-tempest-plugin
+          checkout: master
+          checkout_description: project default branch
+          commit: 3a7cdf421e9ff906071d6d105d3fc8bee00b1455
+          name: openstack/cinder-tempest-plugin
+          required: true
+          short_name: cinder-tempest-plugin
+          src_dir: src/opendev.org/openstack/cinder-tempest-plugin
+        opendev.org/openstack/devstack:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/devstack
+          checkout: stable/2026.1
+          checkout_description: zuul branch
+          commit: da2f4d73f5ad74fc8ecfbe15bd7e20f6b0982dbb
+          name: openstack/devstack
+          required: true
+          short_name: devstack
+          src_dir: src/opendev.org/openstack/devstack
+        opendev.org/openstack/glance:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/glance
+          checkout: stable/2026.1
+          checkout_description: zuul branch
+          commit: 61e033990db85af530084f4bd9156f10de04ff25
+          name: openstack/glance
+          required: true
+          short_name: glance
+          src_dir: src/opendev.org/openstack/glance
+        opendev.org/openstack/keystone:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/keystone
+          checkout: stable/2026.1
+          checkout_description: zuul branch
+          commit: d4b93da59278719927cf0b8d5b6d302d5920fffd
+          name: openstack/keystone
+          required: true
+          short_name: keystone
+          src_dir: src/opendev.org/openstack/keystone
+        opendev.org/openstack/neutron:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/neutron
+          checkout: stable/2026.1
+          checkout_description: zuul branch
+          commit: 7bcd0681e201a0a1f1d3bf6bfd5c1860a6a03682
+          name: openstack/neutron
+          required: true
+          short_name: neutron
+          src_dir: src/opendev.org/openstack/neutron
+        opendev.org/openstack/nova:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/nova
+          checkout: stable/2026.1
+          checkout_description: zuul branch
+          commit: 1b0c13ddc7e09f6353cb33a836c665f2aeb8e78c
+          name: openstack/nova
+          required: true
+          short_name: nova
+          src_dir: src/opendev.org/openstack/nova
+        opendev.org/openstack/os-brick:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/os-brick
+          checkout: stable/2026.1
+          checkout_description: zuul branch
+          commit: ed820b087be9148b9ca2dcacaeb8b2b3c6ae0601
+          name: openstack/os-brick
+          required: true
+          short_name: os-brick
+          src_dir: src/opendev.org/openstack/os-brick
+        opendev.org/openstack/os-test-images:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/os-test-images
+          checkout: master
+          checkout_description: project default branch
+          commit: 840ecd26fa6ba394512d9ddca91eb93dc4dd176a
+          name: openstack/os-test-images
+          required: true
+          short_name: os-test-images
+          src_dir: src/opendev.org/openstack/os-test-images
+        opendev.org/openstack/placement:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/placement
+          checkout: stable/2026.1
+          checkout_description: zuul branch
+          commit: 2fcbb6adc02f0619c4a47fdb2f1b5cdac15903d9
+          name: openstack/placement
+          required: true
+          short_name: placement
+          src_dir: src/opendev.org/openstack/placement
+        opendev.org/openstack/requirements:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/requirements
+          checkout: stable/2026.1
+          checkout_description: zuul branch
+          commit: ecafdea78076c35b114c934dd1d6457230f71dbb
+          name: openstack/requirements
+          required: true
+          short_name: requirements
+          src_dir: src/opendev.org/openstack/requirements
+        opendev.org/openstack/swift:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/swift
+          checkout: stable/2026.1
+          checkout_description: zuul branch
+          commit: 46cb912a9f8c2a9ad6eb4f5291f9bc8018c67dd4
+          name: openstack/swift
+          required: true
+          short_name: swift
+          src_dir: src/opendev.org/openstack/swift
+        opendev.org/openstack/tempest:
+          canonical_hostname: opendev.org
+          canonical_name: opendev.org/openstack/tempest
+          checkout: master
+          checkout_description: project default branch
+          commit: 1bf0f91617830906f1cf3f48f577d47faefea7d2
+          name: openstack/tempest
+          required: true
+          short_name: tempest
+          src_dir: src/opendev.org/openstack/tempest
+      ref: refs/changes/55/1017955/1
+      resources: {}
+      tenant: openstack
+      timeout: null
+      topic: dnm_powerflex_backport_test
+      voting: true
+    zuul_copy_output:
+      /etc/ceph: logs
+      /etc/emc/scaleio/drv_cfg.txt: logs
+      /etc/glusterfs/glusterd.vol: logs
+      /etc/libvirt: logs
+      /etc/lvm: logs
+      /etc/resolv.conf: logs
+      /etc/sudoers: logs
+      /etc/sudoers.d: logs
+      /opt/emc/scaleio/openstack/connector.conf: logs
+      /var/log/ceph: logs
+      /var/log/glusterfs: logs
+      /var/log/libvirt: logs
+      /var/log/mysql: logs
+      /var/log/openvswitch: logs
+      /var/log/postgresql: logs
+      /var/log/rabbitmq: logs
+      /var/log/unbound.log: logs
+      '{{ devstack_base_dir }}/tempest/etc/accounts.yaml': logs
+      '{{ devstack_base_dir }}/tempest/etc/tempest.conf': logs
+      '{{ devstack_base_dir }}/tempest/tempest.log': logs
+      '{{ devstack_conf_dir }}/.localrc.auto': logs
+      '{{ devstack_conf_dir }}/.stackenv': logs
+      '{{ devstack_conf_dir }}/local.conf': logs
+      '{{ devstack_conf_dir }}/localrc': logs
+      '{{ devstack_full_log}}': logs
+      '{{ devstack_log_dir }}/devstacklog.txt': logs
+      '{{ devstack_log_dir }}/devstacklog.txt.summary': logs
+      '{{ devstack_log_dir }}/dstat-csv.log': logs
+      '{{ devstack_log_dir }}/qemu.coredump': logs
+      '{{ devstack_log_dir }}/tcpdump.pcap': logs
+      '{{ devstack_log_dir }}/tempest_result.txt': logs
+      '{{ devstack_log_dir }}/worlddump-latest.txt': logs
+      '{{ stage_dir }}/apache': logs
+      '{{ stage_dir }}/apache_config': logs
+      '{{ stage_dir }}/audit.log': logs
+      '{{ stage_dir }}/core': logs
+      '{{ stage_dir }}/deprecations.log': logs
+      '{{ stage_dir }}/df.txt': logs
+      '{{ stage_dir }}/dpkg-l.txt': logs
+      '{{ stage_dir }}/etc': logs
+      '{{ stage_dir }}/iptables.txt': logs
+      '{{ stage_dir }}/listen53.txt': logs
+      '{{ stage_dir }}/performance.json': logs
+      '{{ stage_dir }}/pip2-freeze.txt': logs
+      '{{ stage_dir }}/pip3-freeze.txt': logs
+      '{{ stage_dir }}/rpm-qa.txt': logs
+      '{{ stage_dir }}/services.txt': logs
+      '{{ stage_dir }}/stackviz': logs
+      '{{ stage_dir }}/verify_tempest_conf.log': logs
+      '{{ stage_dir }}/{{ test_results_stage_name }}.html': logs
+      '{{ stage_dir }}/{{ test_results_stage_name }}.subunit': logs
