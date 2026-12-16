@@ -1,0 +1,573 @@
+2026-12-16 12:32:09.136 | + ./stack.sh:main:491                      :   exec
+2026-12-16 12:32:09.136 | ++ ./stack.sh:main:491                      :   /usr/bin/python3.12 /opt/stack/devstack/tools/outfilter.py -o /opt/stack/logs/devstacklog.txt.2026-12-16-123209.summary.2026-12-16-123209
+2026-12-16 12:32:09.136 | + ./stack.sh:main:499                      :   echo_summary 'stack.sh log /opt/stack/logs/devstacklog.txt.2026-12-16-123209'
+2026-12-16 12:32:09.136 | + ./stack.sh:echo_summary:444              :   [[ -t 3 ]]
+2026-12-16 12:32:09.136 | + ./stack.sh:echo_summary:450              :   echo -e stack.sh log /opt/stack/logs/devstacklog.txt.2026-12-16-123209
+2026-12-16 12:32:09.136 | + ./stack.sh:main:501                      :   ln -sf /opt/stack/logs/devstacklog.txt.2026-12-16-123209 /opt/stack/logs/devstacklog.txt
+2026-12-16 12:32:09.136 | + ./stack.sh:main:502                      :   ln -sf /opt/stack/logs/devstacklog.txt.2026-12-16-123209.summary.2026-12-16-123209 /opt/stack/logs/devstacklog.txt.summary
+2026-12-16 12:32:09.137 | + ./stack.sh:main:517                      :   check_path_perm_sanity /opt/stack
+2026-12-16 12:32:09.137 | + functions:check_path_perm_sanity:615     :   local real_path
+2026-12-16 12:32:09.137 | ++ functions:check_path_perm_sanity:616     :   readlink -f /opt/stack
+2026-12-16 12:32:09.140 | + functions:check_path_perm_sanity:616     :   real_path=/opt/stack
+2026-12-16 12:32:09.142 | + functions:check_path_perm_sanity:617     :   local rebuilt_path=
+2026-12-16 12:32:09.146 | ++ functions:check_path_perm_sanity:618     :   echo /opt/stack
+2026-12-16 12:32:09.146 | ++ functions:check_path_perm_sanity:618     :   tr / ' '
+2026-12-16 12:32:09.149 | + functions:check_path_perm_sanity:618     :   for i in $(echo ${real_path} | tr "/" " ")
+2026-12-16 12:32:09.150 | + functions:check_path_perm_sanity:619     :   rebuilt_path=/opt
+2026-12-16 12:32:09.153 | ++ functions:check_path_perm_sanity:621     :   stat -c %a /opt
+2026-12-16 12:32:09.156 | + functions:check_path_perm_sanity:621     :   [[ 755 = 700 ]]
+2026-12-16 12:32:09.158 | + functions:check_path_perm_sanity:618     :   for i in $(echo ${real_path} | tr "/" " ")
+2026-12-16 12:32:09.160 | + functions:check_path_perm_sanity:619     :   rebuilt_path=/opt/stack
+2026-12-16 12:32:09.163 | ++ functions:check_path_perm_sanity:621     :   stat -c %a /opt/stack
+2026-12-16 12:32:09.167 | + functions:check_path_perm_sanity:621     :   [[ 755 = 700 ]]
+2026-12-16 12:32:09.170 | + ./stack.sh:main:523                      :   trap exit_trap EXIT
+2026-12-16 12:32:09.172 | + ./stack.sh:main:564                      :   trap err_trap ERR
+2026-12-16 12:32:09.174 | + ./stack.sh:main:577                      :   set -o errexit
+2026-12-16 12:32:09.176 | + ./stack.sh:main:580                      :   uname -a
+2026-12-16 12:32:09.178 | Linux np0000004934 6.8.0-146-generic #146-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep  3 16:12:30 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2026-12-16 12:32:09.183 | + ./stack.sh:main:583                      :   SSL_BUNDLE_FILE=/opt/stack/data/ca-bundle.pem
+2026-12-16 12:32:09.184 | + ./stack.sh:main:584                      :   rm -f /opt/stack/data/ca-bundle.pem
+2026-12-16 12:32:09.188 | + ./stack.sh:main:587                      :   source /opt/stack/devstack/lib/database
+2026-12-16 12:32:09.236 | + ./stack.sh:main:588                      :   source /opt/stack/devstack/lib/rpc_backend
+2026-12-16 12:32:09.265 | + ./stack.sh:main:591                      :   source /opt/stack/devstack/lib/host
+2026-12-16 12:32:09.270 | +++ lib/host:source:12                       :   trueorfalse True ENABLE_KSM
+2026-12-16 12:32:09.295 | ++ lib/host:source:12                       :   ENABLE_KSM=True
+2026-12-16 12:32:09.300 | +++ lib/host:source:13                       :   trueorfalse True ENABLE_KSMTUNED
+2026-12-16 12:32:09.322 | ++ lib/host:source:13                       :   ENABLE_KSMTUNED=True
+2026-12-16 12:32:09.327 | +++ lib/host:source:56                       :   trueorfalse False ENABLE_ZSWAP
+2026-12-16 12:32:09.347 | ++ lib/host:source:56                       :   ENABLE_ZSWAP=True
+2026-12-16 12:32:09.351 | ++ lib/host:source:59                       :   ZSWAP_COMPRESSOR=lz4
+2026-12-16 12:32:09.356 | ++ lib/host:source:60                       :   ZSWAP_ZPOOL=zsmalloc
+2026-12-16 12:32:09.362 | +++ lib/host:source:82                       :   trueorfalse False ENABLE_SYSCTL_MEM_TUNING
+2026-12-16 12:32:09.386 | ++ lib/host:source:82                       :   ENABLE_SYSCTL_MEM_TUNING=True
+2026-12-16 12:32:09.391 | +++ lib/host:source:104                      :   trueorfalse False ENABLE_SYSCTL_NET_TUNING
+2026-12-16 12:32:09.417 | ++ lib/host:source:104                      :   ENABLE_SYSCTL_NET_TUNING=True
+2026-12-16 12:32:09.421 | + ./stack.sh:main:594                      :   tune_host
+2026-12-16 12:32:09.426 | + lib/host:tune_host:125                   :   configure_host_mem
+2026-12-16 12:32:09.431 | + lib/host:configure_host_mem:99           :   configure_zswap
+2026-12-16 12:32:09.435 | + lib/host:configure_zswap:69              :   [[ True == \T\r\u\e ]]
+2026-12-16 12:32:09.441 | + lib/host:configure_zswap:72              :   is_ubuntu
+2026-12-16 12:32:09.445 | + functions-common:is_ubuntu:546           :   [[ -z deb ]]
+2026-12-16 12:32:09.450 | + functions-common:is_ubuntu:549           :   '[' deb = deb ']'
+2026-12-16 12:32:09.455 | + lib/host:configure_zswap:73              :   set_zswap_parameter compressor lz4
+2026-12-16 12:32:09.459 | + lib/host:set_zswap_parameter:62          :   local name=compressor
+2026-12-16 12:32:09.463 | + lib/host:set_zswap_parameter:63          :   local value=lz4
+2026-12-16 12:32:09.468 | + lib/host:set_zswap_parameter:65          :   set_sysfs_parameter zswap lz4 /sys/module/zswap/parameters/compressor
+2026-12-16 12:32:09.472 | + lib/host:set_sysfs_parameter:15          :   local name=zswap
+2026-12-16 12:32:09.477 | + lib/host:set_sysfs_parameter:16          :   local value=lz4
+2026-12-16 12:32:09.481 | + lib/host:set_sysfs_parameter:17          :   local param_file=/sys/module/zswap/parameters/compressor
+2026-12-16 12:32:09.485 | + lib/host:set_sysfs_parameter:19          :   [[ ! -e /sys/module/zswap/parameters/compressor ]]
+2026-12-16 12:32:09.491 | + lib/host:set_sysfs_parameter:24          :   echo lz4
+2026-12-16 12:32:09.492 | + lib/host:set_sysfs_parameter:24          :   sudo tee /sys/module/zswap/parameters/compressor
+2026-12-16 12:32:09.505 | lz4
+2026-12-16 12:32:09.511 | + lib/host:configure_zswap:74              :   set_zswap_parameter zpool zsmalloc
+2026-12-16 12:32:09.514 | + lib/host:set_zswap_parameter:62          :   local name=zpool
+2026-12-16 12:32:09.517 | + lib/host:set_zswap_parameter:63          :   local value=zsmalloc
+2026-12-16 12:32:09.520 | + lib/host:set_zswap_parameter:65          :   set_sysfs_parameter zswap zsmalloc /sys/module/zswap/parameters/zpool
+2026-12-16 12:32:09.523 | + lib/host:set_sysfs_parameter:15          :   local name=zswap
+2026-12-16 12:32:09.525 | + lib/host:set_sysfs_parameter:16          :   local value=zsmalloc
+2026-12-16 12:32:09.529 | + lib/host:set_sysfs_parameter:17          :   local param_file=/sys/module/zswap/parameters/zpool
+2026-12-16 12:32:09.532 | + lib/host:set_sysfs_parameter:19          :   [[ ! -e /sys/module/zswap/parameters/zpool ]]
+2026-12-16 12:32:09.535 | + lib/host:set_sysfs_parameter:24          :   echo zsmalloc
+2026-12-16 12:32:09.538 | + lib/host:set_sysfs_parameter:24          :   sudo tee /sys/module/zswap/parameters/zpool
+2026-12-16 12:32:09.549 | zsmalloc
+2026-12-16 12:32:09.554 | + lib/host:configure_zswap:76              :   set_zswap_parameter enabled 1
+2026-12-16 12:32:09.558 | + lib/host:set_zswap_parameter:62          :   local name=enabled
+2026-12-16 12:32:09.561 | + lib/host:set_zswap_parameter:63          :   local value=1
+2026-12-16 12:32:09.565 | + lib/host:set_zswap_parameter:65          :   set_sysfs_parameter zswap 1 /sys/module/zswap/parameters/enabled
+2026-12-16 12:32:09.569 | + lib/host:set_sysfs_parameter:15          :   local name=zswap
+2026-12-16 12:32:09.572 | + lib/host:set_sysfs_parameter:16          :   local value=1
+2026-12-16 12:32:09.576 | + lib/host:set_sysfs_parameter:17          :   local param_file=/sys/module/zswap/parameters/enabled
+2026-12-16 12:32:09.579 | + lib/host:set_sysfs_parameter:19          :   [[ ! -e /sys/module/zswap/parameters/enabled ]]
+2026-12-16 12:32:09.584 | + lib/host:set_sysfs_parameter:24          :   echo 1
+2026-12-16 12:32:09.584 | + lib/host:set_sysfs_parameter:24          :   sudo tee /sys/module/zswap/parameters/enabled
+2026-12-16 12:32:09.595 | 1
+2026-12-16 12:32:09.628 | + lib/host:configure_zswap:78              :   sudo grep -R . /sys/module/zswap/parameters
+2026-12-16 12:32:09.640 | /sys/module/zswap/parameters/same_filled_pages_enabled:Y
+2026-12-16 12:32:09.640 | /sys/module/zswap/parameters/enabled:Y
+2026-12-16 12:32:09.640 | /sys/module/zswap/parameters/shrinker_enabled:Y
+2026-12-16 12:32:09.640 | /sys/module/zswap/parameters/max_pool_percent:20
+2026-12-16 12:32:09.640 | /sys/module/zswap/parameters/compressor:lz4
+2026-12-16 12:32:09.640 | /sys/module/zswap/parameters/non_same_filled_pages_enabled:Y
+2026-12-16 12:32:09.640 | /sys/module/zswap/parameters/zpool:zsmalloc
+2026-12-16 12:32:09.640 | /sys/module/zswap/parameters/exclusive_loads:N
+2026-12-16 12:32:09.640 | /sys/module/zswap/parameters/accept_threshold_percent:90
+2026-12-16 12:32:09.644 | + lib/host:configure_host_mem:100          :   configure_ksm
+2026-12-16 12:32:09.648 | + lib/host:configure_ksm:39                :   [[ True == \T\r\u\e ]]
+2026-12-16 12:32:09.651 | + lib/host:configure_ksm:40                :   install_package ksmtuned
+2026-12-16 12:32:09.654 | + functions-common:install_package:1438    :   update_package_repo
+2026-12-16 12:32:09.657 | + functions-common:update_package_repo:1412 :   NO_UPDATE_REPOS=False
+2026-12-16 12:32:09.660 | + functions-common:update_package_repo:1413 :   REPOS_UPDATED=False
+2026-12-16 12:32:09.663 | + functions-common:update_package_repo:1414 :   RETRY_UPDATE=False
+2026-12-16 12:32:09.667 | + functions-common:update_package_repo:1416 :   [[ False = \T\r\u\e ]]
+2026-12-16 12:32:09.670 | + functions-common:update_package_repo:1420 :   is_ubuntu
+2026-12-16 12:32:09.673 | + functions-common:is_ubuntu:546           :   [[ -z deb ]]
+2026-12-16 12:32:09.676 | + functions-common:is_ubuntu:549           :   '[' deb = deb ']'
+2026-12-16 12:32:09.679 | + functions-common:update_package_repo:1421 :   apt_get_update
+2026-12-16 12:32:09.682 | + functions-common:apt_get_update:1166     :   [[ False == \T\r\u\e ]]
+2026-12-16 12:32:09.685 | + functions-common:apt_get_update:1171     :   [[ False = \T\r\u\e ]]
+2026-12-16 12:32:09.688 | + functions-common:apt_get_update:1173     :   local sudo=sudo
+2026-12-16 12:32:09.693 | ++ functions-common:apt_get_update:1174     :   id -u
+2026-12-16 12:32:09.699 | + functions-common:apt_get_update:1174     :   [[ 1001 = \0 ]]
+2026-12-16 12:32:09.702 | + functions-common:apt_get_update:1177     :   time_start apt-get-update
+2026-12-16 12:32:09.706 | + functions-common:time_start:2406         :   local name=apt-get-update
+2026-12-16 12:32:09.710 | + functions-common:time_start:2407         :   local start_time=
+2026-12-16 12:32:09.714 | + functions-common:time_start:2408         :   [[ -n '' ]]
+2026-12-16 12:32:09.718 | ++ functions-common:time_start:2411         :   date +%s%3N
+2026-12-16 12:32:09.724 | + functions-common:time_start:2411         :   _TIME_START[$name]=1797424329720
+2026-12-16 12:32:09.729 | + functions-common:apt_get_update:1179     :   local 'proxies=http_proxy= https_proxy= no_proxy= '
+2026-12-16 12:32:09.734 | + functions-common:apt_get_update:1180     :   local 'update_cmd=sudo http_proxy= https_proxy= no_proxy=  apt-get update'
+2026-12-16 12:32:09.738 | + functions-common:apt_get_update:1181     :   timeout 300 sh -c 'while ! sudo http_proxy= https_proxy= no_proxy=  apt-get update; do sleep 30; done'
+2026-12-16 12:32:22.887 | Ign:1 http://archive.ubuntu.com/ubuntu noble InRelease
+2026-12-16 12:32:34.321 | Ign:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-16 12:32:47.345 | Ign:3 http://archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-16 12:33:00.811 | Ign:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-16 12:33:14.321 | Ign:1 http://archive.ubuntu.com/ubuntu noble InRelease
+2026-12-16 12:33:26.375 | Ign:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-16 12:33:36.007 | Ign:3 http://archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-16 12:33:49.131 | Ign:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-16 12:34:02.417 | Ign:1 http://archive.ubuntu.com/ubuntu noble InRelease
+2026-12-16 12:34:14.855 | Ign:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-16 12:34:28.423 | Ign:3 http://archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-16 12:34:41.745 | Ign:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-16 12:34:54.407 | Err:1 http://archive.ubuntu.com/ubuntu noble InRelease
+2026-12-16 12:34:54.407 |   Temporary failure resolving 'archive.ubuntu.com'
+2026-12-16 12:35:07.413 | Err:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-16 12:35:07.413 |   Temporary failure resolving 'archive.ubuntu.com'
+2026-12-16 12:35:21.265 | Err:3 http://archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-16 12:35:21.265 |   Temporary failure resolving 'archive.ubuntu.com'
+2026-12-16 12:35:32.487 | Err:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-16 12:35:32.487 |   Temporary failure resolving 'archive.ubuntu.com'
+2026-12-16 12:35:32.513 | Reading package lists...
+2026-12-16 12:35:32.519 | W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+2026-12-16 12:35:32.519 | W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-updates/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+2026-12-16 12:35:32.519 | W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-security/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+2026-12-16 12:35:32.519 | W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-backports/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+2026-12-16 12:35:32.520 | W: Some index files failed to download. They have been ignored, or old ones used instead.
+2026-12-16 12:35:32.528 | + functions-common:apt_get_update:1185     :   REPOS_UPDATED=True
+2026-12-16 12:35:32.533 | + functions-common:apt_get_update:1187     :   time_stop apt-get-update
+2026-12-16 12:35:32.537 | + functions-common:time_stop:2420          :   local name
+2026-12-16 12:35:32.540 | + functions-common:time_stop:2421          :   local end_time
+2026-12-16 12:35:32.544 | + functions-common:time_stop:2422          :   local elapsed_time
+2026-12-16 12:35:32.547 | + functions-common:time_stop:2423          :   local total
+2026-12-16 12:35:32.551 | + functions-common:time_stop:2424          :   local start_time
+2026-12-16 12:35:32.555 | + functions-common:time_stop:2426          :   name=apt-get-update
+2026-12-16 12:35:32.559 | + functions-common:time_stop:2427          :   start_time=1797424329720
+2026-12-16 12:35:32.562 | + functions-common:time_stop:2429          :   [[ -z 1797424329720 ]]
+2026-12-16 12:35:32.567 | ++ functions-common:time_stop:2432          :   date +%s%3N
+2026-12-16 12:35:32.574 | + functions-common:time_stop:2432          :   end_time=1797424532569
+2026-12-16 12:35:32.578 | + functions-common:time_stop:2433          :   elapsed_time=202849
+2026-12-16 12:35:32.582 | + functions-common:time_stop:2434          :   total=0
+2026-12-16 12:35:32.586 | + functions-common:time_stop:2436          :   _TIME_START[$name]=
+2026-12-16 12:35:32.591 | + functions-common:time_stop:2437          :   _TIME_TOTAL[$name]=202849
+2026-12-16 12:35:32.596 | + functions-common:install_package:1439    :   real_install_package ksmtuned
+2026-12-16 12:35:32.601 | + functions-common:real_install_package:1426 :   is_ubuntu
+2026-12-16 12:35:32.605 | + functions-common:is_ubuntu:546           :   [[ -z deb ]]
+2026-12-16 12:35:32.609 | + functions-common:is_ubuntu:549           :   '[' deb = deb ']'
+2026-12-16 12:35:32.614 | + functions-common:real_install_package:1427 :   apt_get install ksmtuned
+2026-12-16 12:35:32.654 | + functions-common:apt_get:1207            :   sudo DEBIAN_FRONTEND=noninteractive http_proxy= https_proxy= no_proxy= apt-get --option Dpkg::Options::=--force-confold --assume-yes install ksmtuned
+2026-12-16 12:35:32.682 | Reading package lists...
+2026-12-16 12:35:32.684 | Building dependency tree...
+2026-12-16 12:35:32.685 | Reading state information...
+2026-12-16 12:35:32.689 | E: Unable to locate package ksmtuned
+2026-12-16 12:35:32.695 | + functions-common:apt_get:1211            :   result=100
+2026-12-16 12:35:32.699 | + functions-common:apt_get:1214            :   time_stop apt-get
+2026-12-16 12:35:32.703 | + functions-common:time_stop:2420          :   local name
+2026-12-16 12:35:32.706 | + functions-common:time_stop:2421          :   local end_time
+2026-12-16 12:35:32.710 | + functions-common:time_stop:2422          :   local elapsed_time
+2026-12-16 12:35:32.713 | + functions-common:time_stop:2423          :   local total
+2026-12-16 12:35:32.717 | + functions-common:time_stop:2424          :   local start_time
+2026-12-16 12:35:32.722 | + functions-common:time_stop:2426          :   name=apt-get
+2026-12-16 12:35:32.727 | + functions-common:time_stop:2427          :   start_time=1797424532648
+2026-12-16 12:35:32.731 | + functions-common:time_stop:2429          :   [[ -z 1797424532648 ]]
+2026-12-16 12:35:32.736 | ++ functions-common:time_stop:2432          :   date +%s%3N
+2026-12-16 12:35:32.744 | + functions-common:time_stop:2432          :   end_time=1797424532738
+2026-12-16 12:35:32.749 | + functions-common:time_stop:2433          :   elapsed_time=90
+2026-12-16 12:35:32.754 | + functions-common:time_stop:2434          :   total=142
+2026-12-16 12:35:32.759 | + functions-common:time_stop:2436          :   _TIME_START[$name]=
+2026-12-16 12:35:32.764 | + functions-common:time_stop:2437          :   _TIME_TOTAL[$name]=232
+2026-12-16 12:35:32.770 | + functions-common:apt_get:1215            :   return 100
+2026-12-16 12:35:32.775 | + functions-common:install_package:1440    :   RETRY_UPDATE=True
+2026-12-16 12:35:32.781 | + functions-common:install_package:1440    :   update_package_repo
+2026-12-16 12:35:32.786 | + functions-common:update_package_repo:1412 :   NO_UPDATE_REPOS=False
+2026-12-16 12:35:32.791 | + functions-common:update_package_repo:1413 :   REPOS_UPDATED=True
+2026-12-16 12:35:32.797 | + functions-common:update_package_repo:1414 :   RETRY_UPDATE=True
+2026-12-16 12:35:32.801 | + functions-common:update_package_repo:1416 :   [[ False = \T\r\u\e ]]
+2026-12-16 12:35:32.805 | + functions-common:update_package_repo:1420 :   is_ubuntu
+2026-12-16 12:35:32.810 | + functions-common:is_ubuntu:546           :   [[ -z deb ]]
+2026-12-16 12:35:32.816 | + functions-common:is_ubuntu:549           :   '[' deb = deb ']'
+2026-12-16 12:35:32.821 | + functions-common:update_package_repo:1421 :   apt_get_update
+2026-12-16 12:35:32.826 | + functions-common:apt_get_update:1166     :   [[ True == \T\r\u\e ]]
+2026-12-16 12:35:32.831 | + functions-common:apt_get_update:1166     :   [[ True != \T\r\u\e ]]
+2026-12-16 12:35:32.837 | + functions-common:apt_get_update:1171     :   [[ False = \T\r\u\e ]]
+2026-12-16 12:35:32.841 | + functions-common:apt_get_update:1173     :   local sudo=sudo
+2026-12-16 12:35:32.847 | ++ functions-common:apt_get_update:1174     :   id -u
+2026-12-16 12:35:32.856 | + functions-common:apt_get_update:1174     :   [[ 1001 = \0 ]]
+2026-12-16 12:35:32.861 | + functions-common:apt_get_update:1177     :   time_start apt-get-update
+2026-12-16 12:35:32.866 | + functions-common:time_start:2406         :   local name=apt-get-update
+2026-12-16 12:35:32.871 | + functions-common:time_start:2407         :   local start_time=
+2026-12-16 12:35:32.876 | + functions-common:time_start:2408         :   [[ -n '' ]]
+2026-12-16 12:35:32.882 | ++ functions-common:time_start:2411         :   date +%s%3N
+2026-12-16 12:35:32.890 | + functions-common:time_start:2411         :   _TIME_START[$name]=1797424532884
+2026-12-16 12:35:32.895 | + functions-common:apt_get_update:1179     :   local 'proxies=http_proxy= https_proxy= no_proxy= '
+2026-12-16 12:35:32.899 | + functions-common:apt_get_update:1180     :   local 'update_cmd=sudo http_proxy= https_proxy= no_proxy=  apt-get update'
+2026-12-16 12:35:32.904 | + functions-common:apt_get_update:1181     :   timeout 300 sh -c 'while ! sudo http_proxy= https_proxy= no_proxy=  apt-get update; do sleep 30; done'
+2026-12-16 12:35:45.095 | Ign:1 http://archive.ubuntu.com/ubuntu noble InRelease
+2026-12-16 12:35:58.603 | Ign:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-16 12:36:11.368 | Ign:3 http://archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-16 12:36:23.317 | Ign:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-16 12:36:36.305 | Ign:1 http://archive.ubuntu.com/ubuntu noble InRelease
+2026-12-16 12:36:43.115 | Ign:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-16 12:36:49.589 | Ign:3 http://archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-16 12:36:56.561 | Ign:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-16 12:36:56.896 | Get:1 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+2026-12-16 12:36:57.509 | Get:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-16 12:36:57.660 | Get:3 http://archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-16 12:36:57.812 | Get:5 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [15.0 MB]
+2026-12-16 12:36:58.715 | Get:6 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1,401 kB]
+2026-12-16 12:36:58.829 | Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1,549 kB]
+2026-12-16 12:36:58.851 | Get:8 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1,757 kB]
+2026-12-16 12:36:58.944 | Get:9 http://archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1,290 kB]
+2026-12-16 12:36:58.961 | Get:10 http://archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1,312 kB]
+2026-12-16 12:36:59.167 | Get:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-16 12:36:59.443 | Get:11 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-16 12:36:59.557 | Get:12 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [40.6 kB]
+2026-12-16 12:37:01.783 | Fetched 23.1 MB in 1min 29s (260 kB/s)
+2026-12-16 12:37:02.728 | Reading package lists...
+2026-12-16 12:37:02.762 | + functions-common:apt_get_update:1185     :   REPOS_UPDATED=True
+2026-12-16 12:37:02.766 | + functions-common:apt_get_update:1187     :   time_stop apt-get-update
+2026-12-16 12:37:02.772 | + functions-common:time_stop:2420          :   local name
+2026-12-16 12:37:02.775 | + functions-common:time_stop:2421          :   local end_time
+2026-12-16 12:37:02.779 | + functions-common:time_stop:2422          :   local elapsed_time
+2026-12-16 12:37:02.783 | + functions-common:time_stop:2423          :   local total
+2026-12-16 12:37:02.787 | + functions-common:time_stop:2424          :   local start_time
+2026-12-16 12:37:02.790 | + functions-common:time_stop:2426          :   name=apt-get-update
+2026-12-16 12:37:02.794 | + functions-common:time_stop:2427          :   start_time=1797424532884
+2026-12-16 12:37:02.799 | + functions-common:time_stop:2429          :   [[ -z 1797424532884 ]]
+2026-12-16 12:37:02.804 | ++ functions-common:time_stop:2432          :   date +%s%3N
+2026-12-16 12:37:02.811 | + functions-common:time_stop:2432          :   end_time=1797424622806
+2026-12-16 12:37:02.816 | + functions-common:time_stop:2433          :   elapsed_time=89922
+2026-12-16 12:37:02.820 | + functions-common:time_stop:2434          :   total=202849
+2026-12-16 12:37:02.824 | + functions-common:time_stop:2436          :   _TIME_START[$name]=
+2026-12-16 12:37:02.829 | + functions-common:time_stop:2437          :   _TIME_TOTAL[$name]=292771
+2026-12-16 12:37:02.833 | + functions-common:install_package:1440    :   real_install_package ksmtuned
+2026-12-16 12:37:02.838 | + functions-common:real_install_package:1426 :   is_ubuntu
+2026-12-16 12:37:02.843 | + functions-common:is_ubuntu:546           :   [[ -z deb ]]
+2026-12-16 12:37:02.848 | + functions-common:is_ubuntu:549           :   '[' deb = deb ']'
+2026-12-16 12:37:02.853 | + functions-common:real_install_package:1427 :   apt_get install ksmtuned
+2026-12-16 12:37:02.891 | + functions-common:apt_get:1207            :   sudo DEBIAN_FRONTEND=noninteractive http_proxy= https_proxy= no_proxy= apt-get --option Dpkg::Options::=--force-confold --assume-yes install ksmtuned
+2026-12-16 12:37:02.962 | Reading package lists...
+2026-12-16 12:37:03.296 | Building dependency tree...
+2026-12-16 12:37:03.297 | Reading state information...
+2026-12-16 12:37:03.588 | Recommended packages:
+2026-12-16 12:37:03.588 |   qemu-kvm
+2026-12-16 12:37:03.617 | The following NEW packages will be installed:
+2026-12-16 12:37:03.620 |   ksmtuned
+2026-12-16 12:37:03.698 | 0 upgraded, 1 newly installed, 0 to remove and 158 not upgraded.
+2026-12-16 12:37:03.699 | Need to get 7,444 B of archives.
+2026-12-16 12:37:03.699 | After this operation, 44.0 kB of additional disk space will be used.
+2026-12-16 12:37:03.699 | Get:1 http://archive.ubuntu.com/ubuntu noble/universe amd64 ksmtuned amd64 4.20150326 [7,444 B]
+2026-12-16 12:37:04.017 | debconf: delaying package configuration, since apt-utils is not installed
+2026-12-16 12:37:04.065 | Fetched 7,444 B in 0s (112 kB/s)
+2026-12-16 12:37:04.120 | Selecting previously unselected package ksmtuned.
+2026-12-16 12:37:04.400 | (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35465 files and directories currently installed.)
+2026-12-16 12:37:04.402 | Preparing to unpack .../ksmtuned_4.20150326_amd64.deb ...
+2026-12-16 12:37:04.409 | Unpacking ksmtuned (4.20150326) ...
+2026-12-16 12:37:04.491 | Setting up ksmtuned (4.20150326) ...
+2026-12-16 12:37:04.696 | Created symlink /etc/systemd/system/multi-user.target.wants/ksm.service → /usr/lib/systemd/system/ksm.service.
+2026-12-16 12:37:04.849 | Created symlink /etc/systemd/system/multi-user.target.wants/ksmtuned.service → /usr/lib/systemd/system/ksmtuned.service.
+2026-12-16 12:37:05.434 | + functions-common:apt_get:1211            :   result=0
+2026-12-16 12:37:05.439 | + functions-common:apt_get:1214            :   time_stop apt-get
+2026-12-16 12:37:05.443 | + functions-common:time_stop:2420          :   local name
+2026-12-16 12:37:05.446 | + functions-common:time_stop:2421          :   local end_time
+2026-12-16 12:37:05.450 | + functions-common:time_stop:2422          :   local elapsed_time
+2026-12-16 12:37:05.453 | + functions-common:time_stop:2423          :   local total
+2026-12-16 12:37:05.458 | + functions-common:time_stop:2424          :   local start_time
+2026-12-16 12:37:05.461 | + functions-common:time_stop:2426          :   name=apt-get
+2026-12-16 12:37:05.466 | + functions-common:time_stop:2427          :   start_time=1797424622885
+2026-12-16 12:37:05.470 | + functions-common:time_stop:2429          :   [[ -z 1797424622885 ]]
+2026-12-16 12:37:05.476 | ++ functions-common:time_stop:2432          :   date +%s%3N
+2026-12-16 12:37:05.483 | + functions-common:time_stop:2432          :   end_time=1797424625478
+2026-12-16 12:37:05.488 | + functions-common:time_stop:2433          :   elapsed_time=2593
+2026-12-16 12:37:05.492 | + functions-common:time_stop:2434          :   total=232
+2026-12-16 12:37:05.496 | + functions-common:time_stop:2436          :   _TIME_START[$name]=
+2026-12-16 12:37:05.501 | + functions-common:time_stop:2437          :   _TIME_TOTAL[$name]=2825
+2026-12-16 12:37:05.505 | + functions-common:apt_get:1215            :   return 0
+2026-12-16 12:37:05.510 | ++ lib/host:configure_ksm:42                :   bool_to_int ENABLE_KSM
+2026-12-16 12:37:05.539 | + lib/host:configure_ksm:42                :   set_sysfs_parameter ksm 0 /sys/kernel/mm/ksm/run
+2026-12-16 12:37:05.544 | + lib/host:set_sysfs_parameter:15          :   local name=ksm
+2026-12-16 12:37:05.549 | + lib/host:set_sysfs_parameter:16          :   local value=0
+2026-12-16 12:37:05.554 | + lib/host:set_sysfs_parameter:17          :   local param_file=/sys/kernel/mm/ksm/run
+2026-12-16 12:37:05.558 | + lib/host:set_sysfs_parameter:19          :   [[ ! -e /sys/kernel/mm/ksm/run ]]
+2026-12-16 12:37:05.564 | + lib/host:set_sysfs_parameter:24          :   echo 0
+2026-12-16 12:37:05.564 | + lib/host:set_sysfs_parameter:24          :   sudo tee /sys/kernel/mm/ksm/run
+2026-12-16 12:37:05.579 | 0
+2026-12-16 12:37:05.584 | + lib/host:configure_host_mem:101          :   configure_sysctl_mem_parmaters
+2026-12-16 12:37:05.590 | + lib/host:configure_sysctl_mem_parmaters:84 :   [[ True == \T\r\u\e ]]
+2026-12-16 12:37:05.594 | + lib/host:configure_sysctl_mem_parmaters:86 :   set_sysctl_parameter vm.dirty_ratio 60
+2026-12-16 12:37:05.597 | + lib/host:set_sysctl_parameter:30         :   local name=vm.dirty_ratio
+2026-12-16 12:37:05.602 | + lib/host:set_sysctl_parameter:31         :   local value=60
+2026-12-16 12:37:05.607 | + lib/host:set_sysctl_parameter:33         :   sudo sysctl -w vm.dirty_ratio=60
+2026-12-16 12:37:05.622 | vm.dirty_ratio = 60
+2026-12-16 12:37:05.627 | + lib/host:configure_sysctl_mem_parmaters:87 :   set_sysctl_parameter vm.dirty_background_ratio 10
+2026-12-16 12:37:05.633 | + lib/host:set_sysctl_parameter:30         :   local name=vm.dirty_background_ratio
+2026-12-16 12:37:05.637 | + lib/host:set_sysctl_parameter:31         :   local value=10
+2026-12-16 12:37:05.641 | + lib/host:set_sysctl_parameter:33         :   sudo sysctl -w vm.dirty_background_ratio=10
+2026-12-16 12:37:05.654 | vm.dirty_background_ratio = 10
+2026-12-16 12:37:05.660 | + lib/host:configure_sysctl_mem_parmaters:88 :   set_sysctl_parameter vm.vfs_cache_pressure 50
+2026-12-16 12:37:05.663 | + lib/host:set_sysctl_parameter:30         :   local name=vm.vfs_cache_pressure
+2026-12-16 12:37:05.667 | + lib/host:set_sysctl_parameter:31         :   local value=50
+2026-12-16 12:37:05.671 | + lib/host:set_sysctl_parameter:33         :   sudo sysctl -w vm.vfs_cache_pressure=50
+2026-12-16 12:37:05.684 | vm.vfs_cache_pressure = 50
+2026-12-16 12:37:05.689 | + lib/host:configure_sysctl_mem_parmaters:93 :   set_sysctl_parameter vm.swappiness 100
+2026-12-16 12:37:05.693 | + lib/host:set_sysctl_parameter:30         :   local name=vm.swappiness
+2026-12-16 12:37:05.697 | + lib/host:set_sysctl_parameter:31         :   local value=100
+2026-12-16 12:37:05.702 | + lib/host:set_sysctl_parameter:33         :   sudo sysctl -w vm.swappiness=100
+2026-12-16 12:37:05.713 | vm.swappiness = 100
+2026-12-16 12:37:05.721 | + lib/host:configure_sysctl_mem_parmaters:94 :   sudo grep -R . /proc/sys/vm/
+2026-12-16 12:37:05.738 | /proc/sys/vm/admin_reserve_kbytes:8192
+2026-12-16 12:37:05.738 | grep: /proc/sys/vm/compact_memory: Permission denied
+2026-12-16 12:37:05.739 | /proc/sys/vm/compact_unevictable_allowed:1
+2026-12-16 12:37:05.739 | /proc/sys/vm/compaction_proactiveness:20
+2026-12-16 12:37:05.739 | /proc/sys/vm/dirty_background_bytes:0
+2026-12-16 12:37:05.739 | /proc/sys/vm/dirty_background_ratio:10
+2026-12-16 12:37:05.739 | /proc/sys/vm/dirty_bytes:0
+2026-12-16 12:37:05.739 | /proc/sys/vm/dirty_expire_centisecs:3000
+2026-12-16 12:37:05.739 | /proc/sys/vm/dirty_ratio:60
+2026-12-16 12:37:05.739 | /proc/sys/vm/dirty_writeback_centisecs:500
+2026-12-16 12:37:05.739 | /proc/sys/vm/dirtytime_expire_seconds:43200
+2026-12-16 12:37:05.739 | grep: /proc/sys/vm/drop_caches: Permission denied
+2026-12-16 12:37:05.741 | /proc/sys/vm/extfrag_threshold:500
+2026-12-16 12:37:05.741 | /proc/sys/vm/hugetlb_optimize_vmemmap:0
+2026-12-16 12:37:05.741 | /proc/sys/vm/hugetlb_shm_group:0
+2026-12-16 12:37:05.741 | /proc/sys/vm/laptop_mode:0
+2026-12-16 12:37:05.741 | /proc/sys/vm/legacy_va_layout:0
+2026-12-16 12:37:05.741 | /proc/sys/vm/lowmem_reserve_ratio:256	256	32	0	0
+2026-12-16 12:37:05.741 | /proc/sys/vm/max_map_count:1048576
+2026-12-16 12:37:05.741 | /proc/sys/vm/memfd_noexec:0
+2026-12-16 12:37:05.742 | /proc/sys/vm/memory_failure_early_kill:0
+2026-12-16 12:37:05.742 | /proc/sys/vm/memory_failure_recovery:1
+2026-12-16 12:37:05.742 | /proc/sys/vm/min_free_kbytes:67584
+2026-12-16 12:37:05.742 | /proc/sys/vm/min_slab_ratio:5
+2026-12-16 12:37:05.742 | /proc/sys/vm/min_unmapped_ratio:1
+2026-12-16 12:37:05.742 | /proc/sys/vm/mmap_min_addr:65536
+2026-12-16 12:37:05.742 | /proc/sys/vm/mmap_rnd_bits:32
+2026-12-16 12:37:05.742 | /proc/sys/vm/mmap_rnd_compat_bits:16
+2026-12-16 12:37:05.742 | /proc/sys/vm/nr_hugepages:0
+2026-12-16 12:37:05.742 | /proc/sys/vm/nr_hugepages_mempolicy:0
+2026-12-16 12:37:05.742 | /proc/sys/vm/nr_overcommit_hugepages:0
+2026-12-16 12:37:05.742 | /proc/sys/vm/numa_stat:1
+2026-12-16 12:37:05.742 | /proc/sys/vm/numa_zonelist_order:Node
+2026-12-16 12:37:05.742 | /proc/sys/vm/oom_dump_tasks:1
+2026-12-16 12:37:05.742 | /proc/sys/vm/oom_kill_allocating_task:0
+2026-12-16 12:37:05.742 | /proc/sys/vm/overcommit_kbytes:0
+2026-12-16 12:37:05.742 | /proc/sys/vm/overcommit_memory:0
+2026-12-16 12:37:05.742 | /proc/sys/vm/overcommit_ratio:50
+2026-12-16 12:37:05.742 | /proc/sys/vm/page-cluster:3
+2026-12-16 12:37:05.742 | /proc/sys/vm/page_lock_unfairness:5
+2026-12-16 12:37:05.743 | /proc/sys/vm/panic_on_oom:0
+2026-12-16 12:37:05.743 | /proc/sys/vm/percpu_pagelist_high_fraction:0
+2026-12-16 12:37:05.743 | /proc/sys/vm/stat_interval:1
+2026-12-16 12:37:05.743 | /proc/sys/vm/swappiness:100
+2026-12-16 12:37:05.743 | /proc/sys/vm/unprivileged_userfaultfd:0
+2026-12-16 12:37:05.743 | /proc/sys/vm/user_reserve_kbytes:131072
+2026-12-16 12:37:05.743 | /proc/sys/vm/vfs_cache_pressure:50
+2026-12-16 12:37:05.743 | /proc/sys/vm/watermark_boost_factor:15000
+2026-12-16 12:37:05.743 | /proc/sys/vm/watermark_scale_factor:10
+2026-12-16 12:37:05.743 | /proc/sys/vm/zone_reclaim_mode:0
+2026-12-16 12:37:05.745 | + lib/host:configure_sysctl_mem_parmaters:94 :   /bin/true
+2026-12-16 12:37:05.753 | + lib/host:tune_host:126                   :   configure_host_net
+2026-12-16 12:37:05.756 | + lib/host:configure_host_net:121          :   configure_sysctl_net_parmaters
+2026-12-16 12:37:05.759 | + lib/host:configure_sysctl_net_parmaters:106 :   [[ True == \T\r\u\e ]]
+2026-12-16 12:37:05.762 | + lib/host:configure_sysctl_net_parmaters:108 :   set_sysctl_parameter net.ipv4.tcp_keepalive_time 60
+2026-12-16 12:37:05.765 | + lib/host:set_sysctl_parameter:30         :   local name=net.ipv4.tcp_keepalive_time
+2026-12-16 12:37:05.769 | + lib/host:set_sysctl_parameter:31         :   local value=60
+2026-12-16 12:37:05.772 | + lib/host:set_sysctl_parameter:33         :   sudo sysctl -w net.ipv4.tcp_keepalive_time=60
+2026-12-16 12:37:05.782 | net.ipv4.tcp_keepalive_time = 60
+2026-12-16 12:37:05.786 | + lib/host:configure_sysctl_net_parmaters:109 :   set_sysctl_parameter net.ipv4.tcp_keepalive_intvl 10
+2026-12-16 12:37:05.789 | + lib/host:set_sysctl_parameter:30         :   local name=net.ipv4.tcp_keepalive_intvl
+2026-12-16 12:37:05.792 | + lib/host:set_sysctl_parameter:31         :   local value=10
+2026-12-16 12:37:05.795 | + lib/host:set_sysctl_parameter:33         :   sudo sysctl -w net.ipv4.tcp_keepalive_intvl=10
+2026-12-16 12:37:05.804 | net.ipv4.tcp_keepalive_intvl = 10
+2026-12-16 12:37:05.811 | + lib/host:configure_sysctl_net_parmaters:110 :   set_sysctl_parameter net.ipv4.tcp_keepalive_probes 6
+2026-12-16 12:37:05.814 | + lib/host:set_sysctl_parameter:30         :   local name=net.ipv4.tcp_keepalive_probes
+2026-12-16 12:37:05.817 | + lib/host:set_sysctl_parameter:31         :   local value=6
+2026-12-16 12:37:05.819 | + lib/host:set_sysctl_parameter:33         :   sudo sysctl -w net.ipv4.tcp_keepalive_probes=6
+2026-12-16 12:37:05.828 | net.ipv4.tcp_keepalive_probes = 6
+2026-12-16 12:37:05.831 | + lib/host:configure_sysctl_net_parmaters:112 :   set_sysctl_parameter net.ipv4.tcp_fastopen 3
+2026-12-16 12:37:05.836 | + lib/host:set_sysctl_parameter:30         :   local name=net.ipv4.tcp_fastopen
+2026-12-16 12:37:05.842 | + lib/host:set_sysctl_parameter:31         :   local value=3
+2026-12-16 12:37:05.846 | + lib/host:set_sysctl_parameter:33         :   sudo sysctl -w net.ipv4.tcp_fastopen=3
+2026-12-16 12:37:05.858 | net.ipv4.tcp_fastopen = 3
+2026-12-16 12:37:05.865 | + lib/host:configure_sysctl_net_parmaters:114 :   sudo grep -R . /proc/sys/net/ipv4/tcp_abort_on_overflow /proc/sys/net/ipv4/tcp_adv_win_scale /proc/sys/net/ipv4/tcp_allowed_congestion_control /proc/sys/net/ipv4/tcp_app_win /proc/sys/net/ipv4/tcp_autocorking /proc/sys/net/ipv4/tcp_available_congestion_control /proc/sys/net/ipv4/tcp_available_ulp /proc/sys/net/ipv4/tcp_backlog_ack_defer /proc/sys/net/ipv4/tcp_base_mss /proc/sys/net/ipv4/tcp_challenge_ack_limit /proc/sys/net/ipv4/tcp_child_ehash_entries /proc/sys/net/ipv4/tcp_comp_sack_delay_ns /proc/sys/net/ipv4/tcp_comp_sack_nr /proc/sys/net/ipv4/tcp_comp_sack_slack_ns /proc/sys/net/ipv4/tcp_congestion_control /proc/sys/net/ipv4/tcp_dsack /proc/sys/net/ipv4/tcp_early_demux /proc/sys/net/ipv4/tcp_early_retrans /proc/sys/net/ipv4/tcp_ecn /proc/sys/net/ipv4/tcp_ecn_fallback /proc/sys/net/ipv4/tcp_ehash_entries /proc/sys/net/ipv4/tcp_fack /proc/sys/net/ipv4/tcp_fastopen /proc/sys/net/ipv4/tcp_fastopen_blackhole_timeout_sec /proc/sys/net/ipv4/tcp_fastopen_key /proc/sys/net/ipv4/tcp_fin_timeout /proc/sys/net/ipv4/tcp_frto /proc/sys/net/ipv4/tcp_fwmark_accept /proc/sys/net/ipv4/tcp_invalid_ratelimit /proc/sys/net/ipv4/tcp_keepalive_intvl /proc/sys/net/ipv4/tcp_keepalive_probes /proc/sys/net/ipv4/tcp_keepalive_time /proc/sys/net/ipv4/tcp_l3mdev_accept /proc/sys/net/ipv4/tcp_limit_output_bytes /proc/sys/net/ipv4/tcp_low_latency /proc/sys/net/ipv4/tcp_max_orphans /proc/sys/net/ipv4/tcp_max_reordering /proc/sys/net/ipv4/tcp_max_syn_backlog /proc/sys/net/ipv4/tcp_max_tw_buckets /proc/sys/net/ipv4/tcp_mem /proc/sys/net/ipv4/tcp_migrate_req /proc/sys/net/ipv4/tcp_min_rtt_wlen /proc/sys/net/ipv4/tcp_min_snd_mss /proc/sys/net/ipv4/tcp_min_tso_segs /proc/sys/net/ipv4/tcp_moderate_rcvbuf /proc/sys/net/ipv4/tcp_mtu_probe_floor /proc/sys/net/ipv4/tcp_mtu_probing /proc/sys/net/ipv4/tcp_no_metrics_save /proc/sys/net/ipv4/tcp_no_ssthresh_metrics_save /proc/sys/net/ipv4/tcp_notsent_lowat /proc/sys/net/ipv4/tcp_orphan_retries /proc/sys/net/ipv4/tcp_pacing_ca_ratio /proc/sys/net/ipv4/tcp_pacing_ss_ratio /proc/sys/net/ipv4/tcp_pingpong_thresh /proc/sys/net/ipv4/tcp_plb_cong_thresh /proc/sys/net/ipv4/tcp_plb_enabled /proc/sys/net/ipv4/tcp_plb_idle_rehash_rounds /proc/sys/net/ipv4/tcp_plb_rehash_rounds /proc/sys/net/ipv4/tcp_plb_suspend_rto_sec /proc/sys/net/ipv4/tcp_probe_interval /proc/sys/net/ipv4/tcp_probe_threshold /proc/sys/net/ipv4/tcp_recovery /proc/sys/net/ipv4/tcp_reflect_tos /proc/sys/net/ipv4/tcp_reordering /proc/sys/net/ipv4/tcp_retrans_collapse /proc/sys/net/ipv4/tcp_retries1 /proc/sys/net/ipv4/tcp_retries2 /proc/sys/net/ipv4/tcp_rfc1337 /proc/sys/net/ipv4/tcp_rmem /proc/sys/net/ipv4/tcp_sack /proc/sys/net/ipv4/tcp_shrink_window /proc/sys/net/ipv4/tcp_slow_start_after_idle /proc/sys/net/ipv4/tcp_stdurg /proc/sys/net/ipv4/tcp_synack_retries /proc/sys/net/ipv4/tcp_syncookies /proc/sys/net/ipv4/tcp_syn_linear_timeouts /proc/sys/net/ipv4/tcp_syn_retries /proc/sys/net/ipv4/tcp_thin_linear_timeouts /proc/sys/net/ipv4/tcp_timestamps /proc/sys/net/ipv4/tcp_tso_rtt_log /proc/sys/net/ipv4/tcp_tso_win_divisor /proc/sys/net/ipv4/tcp_tw_reuse /proc/sys/net/ipv4/tcp_window_scaling /proc/sys/net/ipv4/tcp_wmem /proc/sys/net/ipv4/tcp_workaround_signed_windows
+2026-12-16 12:37:05.884 | /proc/sys/net/ipv4/tcp_abort_on_overflow:0
+2026-12-16 12:37:05.884 | /proc/sys/net/ipv4/tcp_adv_win_scale:1
+2026-12-16 12:37:05.884 | /proc/sys/net/ipv4/tcp_allowed_congestion_control:reno cubic
+2026-12-16 12:37:05.884 | /proc/sys/net/ipv4/tcp_app_win:31
+2026-12-16 12:37:05.884 | /proc/sys/net/ipv4/tcp_autocorking:1
+2026-12-16 12:37:05.884 | /proc/sys/net/ipv4/tcp_available_congestion_control:reno cubic
+2026-12-16 12:37:05.884 | /proc/sys/net/ipv4/tcp_available_ulp:espintcp mptcp
+2026-12-16 12:37:05.884 | /proc/sys/net/ipv4/tcp_backlog_ack_defer:1
+2026-12-16 12:37:05.884 | /proc/sys/net/ipv4/tcp_base_mss:1024
+2026-12-16 12:37:05.884 | /proc/sys/net/ipv4/tcp_challenge_ack_limit:2147483647
+2026-12-16 12:37:05.884 | /proc/sys/net/ipv4/tcp_child_ehash_entries:0
+2026-12-16 12:37:05.884 | /proc/sys/net/ipv4/tcp_comp_sack_delay_ns:1000000
+2026-12-16 12:37:05.884 | /proc/sys/net/ipv4/tcp_comp_sack_nr:44
+2026-12-16 12:37:05.884 | /proc/sys/net/ipv4/tcp_comp_sack_slack_ns:100000
+2026-12-16 12:37:05.884 | /proc/sys/net/ipv4/tcp_congestion_control:cubic
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_dsack:1
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_early_demux:1
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_early_retrans:3
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_ecn:2
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_ecn_fallback:1
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_ehash_entries:65536
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_fack:0
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_fastopen:3
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_fastopen_blackhole_timeout_sec:0
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_fastopen_key:63ee918a-6f2d03dc-6bd04189-a994d26a
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_fin_timeout:60
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_frto:2
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_fwmark_accept:0
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_invalid_ratelimit:500
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_keepalive_intvl:10
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_keepalive_probes:6
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_keepalive_time:60
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_l3mdev_accept:0
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_limit_output_bytes:1048576
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_low_latency:0
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_max_orphans:32768
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_max_reordering:300
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_max_syn_backlog:512
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_max_tw_buckets:32768
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_mem:93240	124323	186480
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_migrate_req:0
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_min_rtt_wlen:300
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_min_snd_mss:48
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_min_tso_segs:2
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_moderate_rcvbuf:1
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_mtu_probe_floor:48
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_mtu_probing:0
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_no_metrics_save:0
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_no_ssthresh_metrics_save:1
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_notsent_lowat:4294967295
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_orphan_retries:0
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_pacing_ca_ratio:120
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_pacing_ss_ratio:200
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_pingpong_thresh:1
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_plb_cong_thresh:128
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_plb_enabled:0
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_plb_idle_rehash_rounds:3
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_plb_rehash_rounds:12
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_plb_suspend_rto_sec:60
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_probe_interval:600
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_probe_threshold:8
+2026-12-16 12:37:05.885 | /proc/sys/net/ipv4/tcp_recovery:1
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_reflect_tos:0
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_reordering:3
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_retrans_collapse:1
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_retries1:3
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_retries2:15
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_rfc1337:0
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_rmem:4096	131072	6291456
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_sack:1
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_shrink_window:0
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_slow_start_after_idle:1
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_stdurg:0
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_synack_retries:5
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_syncookies:1
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_syn_linear_timeouts:4
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_syn_retries:6
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_thin_linear_timeouts:0
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_timestamps:1
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_tso_rtt_log:9
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_tso_win_divisor:3
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_tw_reuse:2
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_window_scaling:1
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_wmem:4096	16384	4194304
+2026-12-16 12:37:05.886 | /proc/sys/net/ipv4/tcp_workaround_signed_windows:0
+2026-12-16 12:37:05.891 | + lib/host:configure_sysctl_net_parmaters:116 :   set_sysctl_parameter net.core.default_qdisc pfifo_fast
+2026-12-16 12:37:05.895 | + lib/host:set_sysctl_parameter:30         :   local name=net.core.default_qdisc
+2026-12-16 12:37:05.898 | + lib/host:set_sysctl_parameter:31         :   local value=pfifo_fast
+2026-12-16 12:37:05.902 | + lib/host:set_sysctl_parameter:33         :   sudo sysctl -w net.core.default_qdisc=pfifo_fast
+2026-12-16 12:37:05.912 | net.core.default_qdisc = pfifo_fast
+2026-12-16 12:37:05.916 | + ./stack.sh:main:600                      :   fetch_plugins
+2026-12-16 12:37:05.920 | + functions-common:fetch_plugins:1766      :   local plugins=,manila,manila-ui
+2026-12-16 12:37:05.925 | + functions-common:fetch_plugins:1767      :   local plugin
+2026-12-16 12:37:05.929 | + functions-common:fetch_plugins:1770      :   [[ -z ,manila,manila-ui ]]
+2026-12-16 12:37:05.933 | + functions-common:fetch_plugins:1774      :   echo 'Fetching DevStack plugins'
+2026-12-16 12:37:05.933 | Fetching DevStack plugins
+2026-12-16 12:37:05.936 | + functions-common:fetch_plugins:1775      :   for plugin in ${plugins//,/ }
+2026-12-16 12:37:05.941 | + functions-common:fetch_plugins:1776      :   git_clone_by_name manila
+2026-12-16 12:37:05.945 | + functions-common:git_clone_by_name:681   :   local name=manila
+2026-12-16 12:37:05.948 | + functions-common:git_clone_by_name:682   :   local repo=https://opendev.org/openstack/manila.git
+2026-12-16 12:37:05.953 | + functions-common:git_clone_by_name:683   :   local dir=/opt/stack/manila
+2026-12-16 12:37:05.957 | + functions-common:git_clone_by_name:684   :   local branch=master
+2026-12-16 12:37:05.961 | + functions-common:git_clone_by_name:685   :   git_clone https://opendev.org/openstack/manila.git /opt/stack/manila master
+2026-12-16 12:37:05.965 | + functions-common:git_clone:589           :   local git_remote=https://opendev.org/openstack/manila.git
+2026-12-16 12:37:05.969 | + functions-common:git_clone:590           :   local git_dest=/opt/stack/manila
+2026-12-16 12:37:05.973 | + functions-common:git_clone:591           :   local git_ref=master
+2026-12-16 12:37:05.977 | + functions-common:git_clone:592           :   local orig_dir
+2026-12-16 12:37:05.983 | ++ functions-common:git_clone:593           :   pwd
+2026-12-16 12:37:05.988 | + functions-common:git_clone:593           :   orig_dir=/opt/stack/devstack
+2026-12-16 12:37:05.993 | + functions-common:git_clone:594           :   local git_clone_flags=
+2026-12-16 12:37:05.999 | ++ functions-common:git_clone:596           :   trueorfalse False RECLONE
+2026-12-16 12:37:06.026 | + functions-common:git_clone:596           :   RECLONE=False
+2026-12-16 12:37:06.030 | + functions-common:git_clone:597           :   [[ 0 -gt 0 ]]
+2026-12-16 12:37:06.035 | + functions-common:git_clone:601           :   [[ False = \T\r\u\e ]]
+2026-12-16 12:37:06.040 | + functions-common:git_clone:610           :   egrep -q '^refs'
+2026-12-16 12:37:06.040 | + functions-common:git_clone:610           :   echo master
+2026-12-16 12:37:06.048 | + functions-common:git_clone:624           :   [[ ! -d /opt/stack/manila ]]
+2026-12-16 12:37:06.052 | + functions-common:git_clone:634           :   [[ False = \T\r\u\e ]]
+2026-12-16 12:37:06.056 | + functions-common:git_clone:669           :   sudo git config --system --add safe.directory /opt/stack/manila
+2026-12-16 12:37:06.078 | + functions-common:git_clone:672           :   cd /opt/stack/manila
+2026-12-16 12:37:06.082 | + functions-common:git_clone:673           :   git show --oneline
+2026-12-16 12:37:06.084 | + functions-common:git_clone:673           :   head -1
+2026-12-16 12:37:06.089 | 869af4f2f Dell PowerScale: Store the snapshot ID when managing by name
+2026-12-16 12:37:06.092 | + functions-common:git_clone:674           :   cd /opt/stack/devstack
+2026-12-16 12:37:06.097 | + functions-common:fetch_plugins:1775      :   for plugin in ${plugins//,/ }
+2026-12-16 12:37:06.099 | + functions-common:fetch_plugins:1776      :   git_clone_by_name manila-ui
+2026-12-16 12:37:06.102 | + functions-common:git_clone_by_name:681   :   local name=manila-ui
+2026-12-16 12:37:06.107 | + functions-common:git_clone_by_name:682   :   local repo=https://opendev.org/openstack/manila-ui
+2026-12-16 12:37:06.110 | + functions-common:git_clone_by_name:683   :   local dir=/opt/stack/manila-ui
+2026-12-16 12:37:06.115 | + functions-common:git_clone_by_name:684   :   local branch=master
+2026-12-16 12:37:06.118 | + functions-common:git_clone_by_name:685   :   git_clone https://opendev.org/openstack/manila-ui /opt/stack/manila-ui master
+2026-12-16 12:37:06.122 | + functions-common:git_clone:589           :   local git_remote=https://opendev.org/openstack/manila-ui
+2026-12-16 12:37:06.125 | + functions-common:git_clone:590           :   local git_dest=/opt/stack/manila-ui
+2026-12-16 12:37:06.129 | + functions-common:git_clone:591           :   local git_ref=master
+2026-12-16 12:37:06.132 | + functions-common:git_clone:592           :   local orig_dir
+2026-12-16 12:37:06.138 | ++ functions-common:git_clone:593           :   pwd
+2026-12-16 12:37:06.141 | + functions-common:git_clone:593           :   orig_dir=/opt/stack/devstack
+2026-12-16 12:37:06.145 | + functions-common:git_clone:594           :   local git_clone_flags=
+2026-12-16 12:37:06.151 | ++ functions-common:git_clone:596           :   trueorfalse False RECLONE
+2026-12-16 12:37:06.175 | + functions-common:git_clone:596           :   RECLONE=False
+2026-12-16 12:37:06.178 | + functions-common:git_clone:597           :   [[ 0 -gt 0 ]]
+2026-12-16 12:37:06.182 | + functions-common:git_clone:601           :   [[ False = \T\r\u\e ]]
+2026-12-16 12:37:06.187 | + functions-common:git_clone:610           :   egrep -q '^refs'
+2026-12-16 12:37:06.189 | + functions-common:git_clone:610           :   echo master
+2026-12-16 12:37:06.193 | + functions-common:git_clone:624           :   [[ ! -d /opt/stack/manila-ui ]]
+2026-12-16 12:37:06.199 | + functions-common:git_clone:625           :   [[ False = \T\r\u\e ]]
+2026-12-16 12:37:06.203 | + functions-common:git_clone:630           :   git_timed clone --no-checkout https://opendev.org/openstack/manila-ui /opt/stack/manila-ui
+2026-12-16 12:37:06.207 | + functions-common:git_timed:697           :   local count=0
+2026-12-16 12:37:06.212 | + functions-common:git_timed:698           :   local timeout=0
+2026-12-16 12:37:06.216 | + functions-common:git_timed:700           :   [[ -n 0 ]]
+2026-12-16 12:37:06.221 | + functions-common:git_timed:701           :   timeout=0
+2026-12-16 12:37:06.225 | + functions-common:git_timed:704           :   time_start git_timed
+2026-12-16 12:37:06.230 | + functions-common:time_start:2406         :   local name=git_timed
+2026-12-16 12:37:06.233 | + functions-common:time_start:2407         :   local start_time=
+2026-12-16 12:37:06.238 | + functions-common:time_start:2408         :   [[ -n '' ]]
+2026-12-16 12:37:06.244 | ++ functions-common:time_start:2411         :   date +%s%3N
+2026-12-16 12:37:06.251 | + functions-common:time_start:2411         :   _TIME_START[$name]=1797424626246
+2026-12-16 12:37:06.256 | + functions-common:git_timed:705           :   timeout -s SIGINT 0 git clone --no-checkout https://opendev.org/openstack/manila-ui /opt/stack/manila-ui
+2026-12-16 12:37:06.262 | Cloning into '/opt/stack/manila-ui'...
+2026-12-16 12:37:12.433 | fatal: unable to access 'https://opendev.org/openstack/manila-ui/': Could not resolve host: opendev.org
+2026-12-16 12:37:12.448 | + functions-common:git_timed:708           :   [[ 128 -ne 124 ]]
+2026-12-16 12:37:12.453 | + functions-common:git_timed:709           :   die 709 'git call failed: [git clone' --no-checkout https://opendev.org/openstack/manila-ui '/opt/stack/manila-ui]'
+2026-12-16 12:37:12.458 | + functions-common:die:290                 :   local exitcode=0
+2026-12-16 12:37:12.462 | [Call Trace]
+2026-12-16 12:37:12.463 | ./stack.sh:600:fetch_plugins
+2026-12-16 12:37:12.463 | /opt/stack/devstack/functions-common:1776:git_clone_by_name
+2026-12-16 12:37:12.463 | /opt/stack/devstack/functions-common:685:git_clone
+2026-12-16 12:37:12.463 | /opt/stack/devstack/functions-common:630:git_timed
+2026-12-16 12:37:12.463 | /opt/stack/devstack/functions-common:709:die
+2026-12-16 12:37:12.470 | [ERROR] /opt/stack/devstack/functions-common:709 git call failed: [git clone --no-checkout https://opendev.org/openstack/manila-ui /opt/stack/manila-ui]
+2026-12-16 12:37:13.478 | Error on exit
