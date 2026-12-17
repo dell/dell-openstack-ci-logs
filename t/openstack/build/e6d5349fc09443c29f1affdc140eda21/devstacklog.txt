@@ -1,0 +1,281 @@
+2026-12-17 07:21:52.817 | + ./stack.sh:main:491                      :   exec
+2026-12-17 07:21:52.817 | + ./stack.sh:main:499                      :   echo_summary 'stack.sh log /opt/stack/logs/devstacklog.txt.2026-12-17-072152'
+2026-12-17 07:21:52.817 | ++ ./stack.sh:main:491                      :   /usr/bin/python3.12 /opt/stack/devstack/tools/outfilter.py -o /opt/stack/logs/devstacklog.txt.2026-12-17-072152.summary.2026-12-17-072152
+2026-12-17 07:21:52.817 | + ./stack.sh:echo_summary:444              :   [[ -t 3 ]]
+2026-12-17 07:21:52.817 | + ./stack.sh:echo_summary:450              :   echo -e stack.sh log /opt/stack/logs/devstacklog.txt.2026-12-17-072152
+2026-12-17 07:21:52.817 | + ./stack.sh:main:501                      :   ln -sf /opt/stack/logs/devstacklog.txt.2026-12-17-072152 /opt/stack/logs/devstacklog.txt
+2026-12-17 07:21:52.817 | + ./stack.sh:main:502                      :   ln -sf /opt/stack/logs/devstacklog.txt.2026-12-17-072152.summary.2026-12-17-072152 /opt/stack/logs/devstacklog.txt.summary
+2026-12-17 07:21:52.817 | + ./stack.sh:main:517                      :   check_path_perm_sanity /opt/stack
+2026-12-17 07:21:52.818 | + functions:check_path_perm_sanity:615     :   local real_path
+2026-12-17 07:21:52.823 | ++ functions:check_path_perm_sanity:616     :   readlink -f /opt/stack
+2026-12-17 07:21:52.829 | + functions:check_path_perm_sanity:616     :   real_path=/opt/stack
+2026-12-17 07:21:52.832 | + functions:check_path_perm_sanity:617     :   local rebuilt_path=
+2026-12-17 07:21:52.837 | ++ functions:check_path_perm_sanity:618     :   tr / ' '
+2026-12-17 07:21:52.838 | ++ functions:check_path_perm_sanity:618     :   echo /opt/stack
+2026-12-17 07:21:52.842 | + functions:check_path_perm_sanity:618     :   for i in $(echo ${real_path} | tr "/" " ")
+2026-12-17 07:21:52.845 | + functions:check_path_perm_sanity:619     :   rebuilt_path=/opt
+2026-12-17 07:21:52.848 | ++ functions:check_path_perm_sanity:621     :   stat -c %a /opt
+2026-12-17 07:21:52.853 | + functions:check_path_perm_sanity:621     :   [[ 755 = 700 ]]
+2026-12-17 07:21:52.856 | + functions:check_path_perm_sanity:618     :   for i in $(echo ${real_path} | tr "/" " ")
+2026-12-17 07:21:52.858 | + functions:check_path_perm_sanity:619     :   rebuilt_path=/opt/stack
+2026-12-17 07:21:52.861 | ++ functions:check_path_perm_sanity:621     :   stat -c %a /opt/stack
+2026-12-17 07:21:52.865 | + functions:check_path_perm_sanity:621     :   [[ 755 = 700 ]]
+2026-12-17 07:21:52.867 | + ./stack.sh:main:523                      :   trap exit_trap EXIT
+2026-12-17 07:21:52.870 | + ./stack.sh:main:564                      :   trap err_trap ERR
+2026-12-17 07:21:52.872 | + ./stack.sh:main:577                      :   set -o errexit
+2026-12-17 07:21:52.875 | + ./stack.sh:main:580                      :   uname -a
+2026-12-17 07:21:52.876 | Linux np0000005062 6.8.0-146-generic #146-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep  3 16:12:30 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2026-12-17 07:21:52.879 | + ./stack.sh:main:583                      :   SSL_BUNDLE_FILE=/opt/stack/data/ca-bundle.pem
+2026-12-17 07:21:52.882 | + ./stack.sh:main:584                      :   rm -f /opt/stack/data/ca-bundle.pem
+2026-12-17 07:21:52.886 | + ./stack.sh:main:587                      :   source /opt/stack/devstack/lib/database
+2026-12-17 07:21:52.947 | + ./stack.sh:main:588                      :   source /opt/stack/devstack/lib/rpc_backend
+2026-12-17 07:21:52.978 | + ./stack.sh:main:591                      :   source /opt/stack/devstack/lib/host
+2026-12-17 07:21:52.985 | +++ lib/host:source:12                       :   trueorfalse True ENABLE_KSM
+2026-12-17 07:21:53.013 | ++ lib/host:source:12                       :   ENABLE_KSM=True
+2026-12-17 07:21:53.020 | +++ lib/host:source:13                       :   trueorfalse True ENABLE_KSMTUNED
+2026-12-17 07:21:53.051 | ++ lib/host:source:13                       :   ENABLE_KSMTUNED=True
+2026-12-17 07:21:53.058 | +++ lib/host:source:56                       :   trueorfalse False ENABLE_ZSWAP
+2026-12-17 07:21:53.086 | ++ lib/host:source:56                       :   ENABLE_ZSWAP=True
+2026-12-17 07:21:53.090 | ++ lib/host:source:59                       :   ZSWAP_COMPRESSOR=lz4
+2026-12-17 07:21:53.093 | ++ lib/host:source:60                       :   ZSWAP_ZPOOL=zsmalloc
+2026-12-17 07:21:53.099 | +++ lib/host:source:82                       :   trueorfalse False ENABLE_SYSCTL_MEM_TUNING
+2026-12-17 07:21:53.127 | ++ lib/host:source:82                       :   ENABLE_SYSCTL_MEM_TUNING=True
+2026-12-17 07:21:53.133 | +++ lib/host:source:104                      :   trueorfalse False ENABLE_SYSCTL_NET_TUNING
+2026-12-17 07:21:53.161 | ++ lib/host:source:104                      :   ENABLE_SYSCTL_NET_TUNING=True
+2026-12-17 07:21:53.167 | + ./stack.sh:main:594                      :   tune_host
+2026-12-17 07:21:53.172 | + lib/host:tune_host:125                   :   configure_host_mem
+2026-12-17 07:21:53.176 | + lib/host:configure_host_mem:99           :   configure_zswap
+2026-12-17 07:21:53.180 | + lib/host:configure_zswap:69              :   [[ True == \T\r\u\e ]]
+2026-12-17 07:21:53.185 | + lib/host:configure_zswap:72              :   is_ubuntu
+2026-12-17 07:21:53.189 | + functions-common:is_ubuntu:546           :   [[ -z deb ]]
+2026-12-17 07:21:53.193 | + functions-common:is_ubuntu:549           :   '[' deb = deb ']'
+2026-12-17 07:21:53.197 | + lib/host:configure_zswap:73              :   set_zswap_parameter compressor lz4
+2026-12-17 07:21:53.201 | + lib/host:set_zswap_parameter:62          :   local name=compressor
+2026-12-17 07:21:53.205 | + lib/host:set_zswap_parameter:63          :   local value=lz4
+2026-12-17 07:21:53.209 | + lib/host:set_zswap_parameter:65          :   set_sysfs_parameter zswap lz4 /sys/module/zswap/parameters/compressor
+2026-12-17 07:21:53.213 | + lib/host:set_sysfs_parameter:15          :   local name=zswap
+2026-12-17 07:21:53.218 | + lib/host:set_sysfs_parameter:16          :   local value=lz4
+2026-12-17 07:21:53.221 | + lib/host:set_sysfs_parameter:17          :   local param_file=/sys/module/zswap/parameters/compressor
+2026-12-17 07:21:53.226 | + lib/host:set_sysfs_parameter:19          :   [[ ! -e /sys/module/zswap/parameters/compressor ]]
+2026-12-17 07:21:53.233 | + lib/host:set_sysfs_parameter:24          :   echo lz4
+2026-12-17 07:21:53.233 | + lib/host:set_sysfs_parameter:24          :   sudo tee /sys/module/zswap/parameters/compressor
+2026-12-17 07:21:53.246 | lz4
+2026-12-17 07:21:53.253 | + lib/host:configure_zswap:74              :   set_zswap_parameter zpool zsmalloc
+2026-12-17 07:21:53.257 | + lib/host:set_zswap_parameter:62          :   local name=zpool
+2026-12-17 07:21:53.261 | + lib/host:set_zswap_parameter:63          :   local value=zsmalloc
+2026-12-17 07:21:53.264 | + lib/host:set_zswap_parameter:65          :   set_sysfs_parameter zswap zsmalloc /sys/module/zswap/parameters/zpool
+2026-12-17 07:21:53.268 | + lib/host:set_sysfs_parameter:15          :   local name=zswap
+2026-12-17 07:21:53.271 | + lib/host:set_sysfs_parameter:16          :   local value=zsmalloc
+2026-12-17 07:21:53.276 | + lib/host:set_sysfs_parameter:17          :   local param_file=/sys/module/zswap/parameters/zpool
+2026-12-17 07:21:53.279 | + lib/host:set_sysfs_parameter:19          :   [[ ! -e /sys/module/zswap/parameters/zpool ]]
+2026-12-17 07:21:53.285 | + lib/host:set_sysfs_parameter:24          :   echo zsmalloc
+2026-12-17 07:21:53.285 | + lib/host:set_sysfs_parameter:24          :   sudo tee /sys/module/zswap/parameters/zpool
+2026-12-17 07:21:53.301 | zsmalloc
+2026-12-17 07:21:53.309 | + lib/host:configure_zswap:76              :   set_zswap_parameter enabled 1
+2026-12-17 07:21:53.314 | + lib/host:set_zswap_parameter:62          :   local name=enabled
+2026-12-17 07:21:53.318 | + lib/host:set_zswap_parameter:63          :   local value=1
+2026-12-17 07:21:53.322 | + lib/host:set_zswap_parameter:65          :   set_sysfs_parameter zswap 1 /sys/module/zswap/parameters/enabled
+2026-12-17 07:21:53.326 | + lib/host:set_sysfs_parameter:15          :   local name=zswap
+2026-12-17 07:21:53.330 | + lib/host:set_sysfs_parameter:16          :   local value=1
+2026-12-17 07:21:53.334 | + lib/host:set_sysfs_parameter:17          :   local param_file=/sys/module/zswap/parameters/enabled
+2026-12-17 07:21:53.338 | + lib/host:set_sysfs_parameter:19          :   [[ ! -e /sys/module/zswap/parameters/enabled ]]
+2026-12-17 07:21:53.343 | + lib/host:set_sysfs_parameter:24          :   echo 1
+2026-12-17 07:21:53.345 | + lib/host:set_sysfs_parameter:24          :   sudo tee /sys/module/zswap/parameters/enabled
+2026-12-17 07:21:53.359 | 1
+2026-12-17 07:21:53.388 | + lib/host:configure_zswap:78              :   sudo grep -R . /sys/module/zswap/parameters
+2026-12-17 07:21:53.401 | /sys/module/zswap/parameters/same_filled_pages_enabled:Y
+2026-12-17 07:21:53.401 | /sys/module/zswap/parameters/enabled:Y
+2026-12-17 07:21:53.401 | /sys/module/zswap/parameters/shrinker_enabled:Y
+2026-12-17 07:21:53.401 | /sys/module/zswap/parameters/max_pool_percent:20
+2026-12-17 07:21:53.401 | /sys/module/zswap/parameters/compressor:lz4
+2026-12-17 07:21:53.401 | /sys/module/zswap/parameters/non_same_filled_pages_enabled:Y
+2026-12-17 07:21:53.401 | /sys/module/zswap/parameters/zpool:zsmalloc
+2026-12-17 07:21:53.401 | /sys/module/zswap/parameters/exclusive_loads:N
+2026-12-17 07:21:53.401 | /sys/module/zswap/parameters/accept_threshold_percent:90
+2026-12-17 07:21:53.407 | + lib/host:configure_host_mem:100          :   configure_ksm
+2026-12-17 07:21:53.411 | + lib/host:configure_ksm:39                :   [[ True == \T\r\u\e ]]
+2026-12-17 07:21:53.415 | + lib/host:configure_ksm:40                :   install_package ksmtuned
+2026-12-17 07:21:53.419 | + functions-common:install_package:1438    :   update_package_repo
+2026-12-17 07:21:53.422 | + functions-common:update_package_repo:1412 :   NO_UPDATE_REPOS=False
+2026-12-17 07:21:53.427 | + functions-common:update_package_repo:1413 :   REPOS_UPDATED=False
+2026-12-17 07:21:53.431 | + functions-common:update_package_repo:1414 :   RETRY_UPDATE=False
+2026-12-17 07:21:53.436 | + functions-common:update_package_repo:1416 :   [[ False = \T\r\u\e ]]
+2026-12-17 07:21:53.439 | + functions-common:update_package_repo:1420 :   is_ubuntu
+2026-12-17 07:21:53.444 | + functions-common:is_ubuntu:546           :   [[ -z deb ]]
+2026-12-17 07:21:53.448 | + functions-common:is_ubuntu:549           :   '[' deb = deb ']'
+2026-12-17 07:21:53.452 | + functions-common:update_package_repo:1421 :   apt_get_update
+2026-12-17 07:21:53.458 | + functions-common:apt_get_update:1166     :   [[ False == \T\r\u\e ]]
+2026-12-17 07:21:53.463 | + functions-common:apt_get_update:1171     :   [[ False = \T\r\u\e ]]
+2026-12-17 07:21:53.468 | + functions-common:apt_get_update:1173     :   local sudo=sudo
+2026-12-17 07:21:53.475 | ++ functions-common:apt_get_update:1174     :   id -u
+2026-12-17 07:21:53.483 | + functions-common:apt_get_update:1174     :   [[ 1001 = \0 ]]
+2026-12-17 07:21:53.488 | + functions-common:apt_get_update:1177     :   time_start apt-get-update
+2026-12-17 07:21:53.493 | + functions-common:time_start:2406         :   local name=apt-get-update
+2026-12-17 07:21:53.498 | + functions-common:time_start:2407         :   local start_time=
+2026-12-17 07:21:53.503 | + functions-common:time_start:2408         :   [[ -n '' ]]
+2026-12-17 07:21:53.509 | ++ functions-common:time_start:2411         :   date +%s%3N
+2026-12-17 07:21:53.517 | + functions-common:time_start:2411         :   _TIME_START[$name]=1797492113511
+2026-12-17 07:21:53.521 | + functions-common:apt_get_update:1179     :   local 'proxies=http_proxy= https_proxy= no_proxy= '
+2026-12-17 07:21:53.526 | + functions-common:apt_get_update:1180     :   local 'update_cmd=sudo http_proxy= https_proxy= no_proxy=  apt-get update'
+2026-12-17 07:21:53.531 | + functions-common:apt_get_update:1181     :   timeout 300 sh -c 'while ! sudo http_proxy= https_proxy= no_proxy=  apt-get update; do sleep 30; done'
+2026-12-17 07:22:07.841 | Ign:1 http://archive.ubuntu.com/ubuntu noble InRelease
+2026-12-17 07:22:20.790 | Ign:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-17 07:22:32.321 | Ign:3 http://archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-17 07:22:45.701 | Ign:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-17 07:23:01.473 | Ign:1 http://archive.ubuntu.com/ubuntu noble InRelease
+2026-12-17 07:23:14.209 | Ign:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-17 07:23:27.105 | Ign:3 http://archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-17 07:23:41.303 | Ign:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-17 07:23:54.038 | Ign:1 http://archive.ubuntu.com/ubuntu noble InRelease
+2026-12-17 07:24:05.697 | Ign:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-17 07:24:19.867 | Ign:3 http://archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-17 07:24:32.663 | Ign:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-17 07:24:45.730 | Err:1 http://archive.ubuntu.com/ubuntu noble InRelease
+2026-12-17 07:24:45.730 |   Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:24:59.425 | Err:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-17 07:24:59.425 |   Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:25:12.513 | Err:3 http://archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-17 07:25:12.513 |   Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:25:25.953 | Err:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-17 07:25:25.953 |   Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:25:25.978 | Reading package lists...
+2026-12-17 07:25:25.984 | W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:25:25.984 | W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-updates/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:25:25.984 | W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-security/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:25:25.984 | W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-backports/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:25:25.984 | W: Some index files failed to download. They have been ignored, or old ones used instead.
+2026-12-17 07:25:25.991 | + functions-common:apt_get_update:1185     :   REPOS_UPDATED=True
+2026-12-17 07:25:25.993 | + functions-common:apt_get_update:1187     :   time_stop apt-get-update
+2026-12-17 07:25:25.996 | + functions-common:time_stop:2420          :   local name
+2026-12-17 07:25:25.999 | + functions-common:time_stop:2421          :   local end_time
+2026-12-17 07:25:26.001 | + functions-common:time_stop:2422          :   local elapsed_time
+2026-12-17 07:25:26.004 | + functions-common:time_stop:2423          :   local total
+2026-12-17 07:25:26.007 | + functions-common:time_stop:2424          :   local start_time
+2026-12-17 07:25:26.010 | + functions-common:time_stop:2426          :   name=apt-get-update
+2026-12-17 07:25:26.013 | + functions-common:time_stop:2427          :   start_time=1797492113511
+2026-12-17 07:25:26.017 | + functions-common:time_stop:2429          :   [[ -z 1797492113511 ]]
+2026-12-17 07:25:26.020 | ++ functions-common:time_stop:2432          :   date +%s%3N
+2026-12-17 07:25:26.027 | + functions-common:time_stop:2432          :   end_time=1797492326022
+2026-12-17 07:25:26.029 | + functions-common:time_stop:2433          :   elapsed_time=212511
+2026-12-17 07:25:26.033 | + functions-common:time_stop:2434          :   total=0
+2026-12-17 07:25:26.035 | + functions-common:time_stop:2436          :   _TIME_START[$name]=
+2026-12-17 07:25:26.039 | + functions-common:time_stop:2437          :   _TIME_TOTAL[$name]=212511
+2026-12-17 07:25:26.042 | + functions-common:install_package:1439    :   real_install_package ksmtuned
+2026-12-17 07:25:26.046 | + functions-common:real_install_package:1426 :   is_ubuntu
+2026-12-17 07:25:26.051 | + functions-common:is_ubuntu:546           :   [[ -z deb ]]
+2026-12-17 07:25:26.055 | + functions-common:is_ubuntu:549           :   '[' deb = deb ']'
+2026-12-17 07:25:26.059 | + functions-common:real_install_package:1427 :   apt_get install ksmtuned
+2026-12-17 07:25:26.093 | + functions-common:apt_get:1207            :   sudo DEBIAN_FRONTEND=noninteractive http_proxy= https_proxy= no_proxy= apt-get --option Dpkg::Options::=--force-confold --assume-yes install ksmtuned
+2026-12-17 07:25:26.127 | Reading package lists...
+2026-12-17 07:25:26.129 | Building dependency tree...
+2026-12-17 07:25:26.129 | Reading state information...
+2026-12-17 07:25:26.133 | E: Unable to locate package ksmtuned
+2026-12-17 07:25:26.140 | + functions-common:apt_get:1211            :   result=100
+2026-12-17 07:25:26.143 | + functions-common:apt_get:1214            :   time_stop apt-get
+2026-12-17 07:25:26.145 | + functions-common:time_stop:2420          :   local name
+2026-12-17 07:25:26.148 | + functions-common:time_stop:2421          :   local end_time
+2026-12-17 07:25:26.151 | + functions-common:time_stop:2422          :   local elapsed_time
+2026-12-17 07:25:26.155 | + functions-common:time_stop:2423          :   local total
+2026-12-17 07:25:26.160 | + functions-common:time_stop:2424          :   local start_time
+2026-12-17 07:25:26.164 | + functions-common:time_stop:2426          :   name=apt-get
+2026-12-17 07:25:26.169 | + functions-common:time_stop:2427          :   start_time=1797492326089
+2026-12-17 07:25:26.173 | + functions-common:time_stop:2429          :   [[ -z 1797492326089 ]]
+2026-12-17 07:25:26.179 | ++ functions-common:time_stop:2432          :   date +%s%3N
+2026-12-17 07:25:26.187 | + functions-common:time_stop:2432          :   end_time=1797492326182
+2026-12-17 07:25:26.191 | + functions-common:time_stop:2433          :   elapsed_time=93
+2026-12-17 07:25:26.196 | + functions-common:time_stop:2434          :   total=516
+2026-12-17 07:25:26.201 | + functions-common:time_stop:2436          :   _TIME_START[$name]=
+2026-12-17 07:25:26.205 | + functions-common:time_stop:2437          :   _TIME_TOTAL[$name]=609
+2026-12-17 07:25:26.209 | + functions-common:apt_get:1215            :   return 100
+2026-12-17 07:25:26.213 | + functions-common:install_package:1440    :   RETRY_UPDATE=True
+2026-12-17 07:25:26.217 | + functions-common:install_package:1440    :   update_package_repo
+2026-12-17 07:25:26.221 | + functions-common:update_package_repo:1412 :   NO_UPDATE_REPOS=False
+2026-12-17 07:25:26.225 | + functions-common:update_package_repo:1413 :   REPOS_UPDATED=True
+2026-12-17 07:25:26.229 | + functions-common:update_package_repo:1414 :   RETRY_UPDATE=True
+2026-12-17 07:25:26.233 | + functions-common:update_package_repo:1416 :   [[ False = \T\r\u\e ]]
+2026-12-17 07:25:26.237 | + functions-common:update_package_repo:1420 :   is_ubuntu
+2026-12-17 07:25:26.241 | + functions-common:is_ubuntu:546           :   [[ -z deb ]]
+2026-12-17 07:25:26.246 | + functions-common:is_ubuntu:549           :   '[' deb = deb ']'
+2026-12-17 07:25:26.251 | + functions-common:update_package_repo:1421 :   apt_get_update
+2026-12-17 07:25:26.256 | + functions-common:apt_get_update:1166     :   [[ True == \T\r\u\e ]]
+2026-12-17 07:25:26.260 | + functions-common:apt_get_update:1166     :   [[ True != \T\r\u\e ]]
+2026-12-17 07:25:26.264 | + functions-common:apt_get_update:1171     :   [[ False = \T\r\u\e ]]
+2026-12-17 07:25:26.268 | + functions-common:apt_get_update:1173     :   local sudo=sudo
+2026-12-17 07:25:26.274 | ++ functions-common:apt_get_update:1174     :   id -u
+2026-12-17 07:25:26.282 | + functions-common:apt_get_update:1174     :   [[ 1001 = \0 ]]
+2026-12-17 07:25:26.286 | + functions-common:apt_get_update:1177     :   time_start apt-get-update
+2026-12-17 07:25:26.290 | + functions-common:time_start:2406         :   local name=apt-get-update
+2026-12-17 07:25:26.294 | + functions-common:time_start:2407         :   local start_time=
+2026-12-17 07:25:26.298 | + functions-common:time_start:2408         :   [[ -n '' ]]
+2026-12-17 07:25:26.304 | ++ functions-common:time_start:2411         :   date +%s%3N
+2026-12-17 07:25:26.311 | + functions-common:time_start:2411         :   _TIME_START[$name]=1797492326306
+2026-12-17 07:25:26.315 | + functions-common:apt_get_update:1179     :   local 'proxies=http_proxy= https_proxy= no_proxy= '
+2026-12-17 07:25:26.320 | + functions-common:apt_get_update:1180     :   local 'update_cmd=sudo http_proxy= https_proxy= no_proxy=  apt-get update'
+2026-12-17 07:25:26.323 | + functions-common:apt_get_update:1181     :   timeout 300 sh -c 'while ! sudo http_proxy= https_proxy= no_proxy=  apt-get update; do sleep 30; done'
+2026-12-17 07:25:39.393 | Ign:1 http://archive.ubuntu.com/ubuntu noble InRelease
+2026-12-17 07:25:52.443 | Ign:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-17 07:26:05.314 | Ign:3 http://archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-17 07:26:18.497 | Ign:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-17 07:26:31.159 | Ign:1 http://archive.ubuntu.com/ubuntu noble InRelease
+2026-12-17 07:26:44.962 | Ign:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-17 07:26:54.946 | Ign:3 http://archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-17 07:27:07.685 | Ign:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-17 07:27:20.962 | Ign:1 http://archive.ubuntu.com/ubuntu noble InRelease
+2026-12-17 07:27:35.003 | Ign:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-17 07:27:47.671 | Ign:3 http://archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-17 07:28:00.769 | Ign:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-17 07:28:13.307 | Err:1 http://archive.ubuntu.com/ubuntu noble InRelease
+2026-12-17 07:28:13.308 |   Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:28:25.912 | Err:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-17 07:28:25.912 |   Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:28:38.967 | Err:3 http://archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-17 07:28:38.967 |   Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:28:54.406 | Err:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-17 07:28:54.406 |   Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:28:54.432 | Reading package lists...
+2026-12-17 07:28:54.438 | W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:28:54.438 | W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-updates/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:28:54.438 | W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-security/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:28:54.438 | W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-backports/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+2026-12-17 07:28:54.438 | W: Some index files failed to download. They have been ignored, or old ones used instead.
+2026-12-17 07:28:54.447 | + functions-common:apt_get_update:1185     :   REPOS_UPDATED=True
+2026-12-17 07:28:54.451 | + functions-common:apt_get_update:1187     :   time_stop apt-get-update
+2026-12-17 07:28:54.456 | + functions-common:time_stop:2420          :   local name
+2026-12-17 07:28:54.461 | + functions-common:time_stop:2421          :   local end_time
+2026-12-17 07:28:54.465 | + functions-common:time_stop:2422          :   local elapsed_time
+2026-12-17 07:28:54.469 | + functions-common:time_stop:2423          :   local total
+2026-12-17 07:28:54.473 | + functions-common:time_stop:2424          :   local start_time
+2026-12-17 07:28:54.477 | + functions-common:time_stop:2426          :   name=apt-get-update
+2026-12-17 07:28:54.480 | + functions-common:time_stop:2427          :   start_time=1797492326306
+2026-12-17 07:28:54.485 | + functions-common:time_stop:2429          :   [[ -z 1797492326306 ]]
+2026-12-17 07:28:54.489 | ++ functions-common:time_stop:2432          :   date +%s%3N
+2026-12-17 07:28:54.496 | + functions-common:time_stop:2432          :   end_time=1797492534491
+2026-12-17 07:28:54.499 | + functions-common:time_stop:2433          :   elapsed_time=208185
+2026-12-17 07:28:54.504 | + functions-common:time_stop:2434          :   total=212511
+2026-12-17 07:28:54.509 | + functions-common:time_stop:2436          :   _TIME_START[$name]=
+2026-12-17 07:28:54.513 | + functions-common:time_stop:2437          :   _TIME_TOTAL[$name]=420696
+2026-12-17 07:28:54.519 | + functions-common:install_package:1440    :   real_install_package ksmtuned
+2026-12-17 07:28:54.523 | + functions-common:real_install_package:1426 :   is_ubuntu
+2026-12-17 07:28:54.527 | + functions-common:is_ubuntu:546           :   [[ -z deb ]]
+2026-12-17 07:28:54.531 | + functions-common:is_ubuntu:549           :   '[' deb = deb ']'
+2026-12-17 07:28:54.536 | + functions-common:real_install_package:1427 :   apt_get install ksmtuned
+2026-12-17 07:28:54.566 | + functions-common:apt_get:1207            :   sudo DEBIAN_FRONTEND=noninteractive http_proxy= https_proxy= no_proxy= apt-get --option Dpkg::Options::=--force-confold --assume-yes install ksmtuned
+2026-12-17 07:28:54.596 | Reading package lists...
+2026-12-17 07:28:54.598 | Building dependency tree...
+2026-12-17 07:28:54.598 | Reading state information...
+2026-12-17 07:28:54.601 | E: Unable to locate package ksmtuned
+2026-12-17 07:28:54.607 | + functions-common:apt_get:1               :   exit_trap
+2026-12-17 07:28:54.611 | + ./stack.sh:exit_trap:525                 :   local r=100
+2026-12-17 07:28:54.616 | ++ ./stack.sh:exit_trap:526                 :   jobs -p
+2026-12-17 07:28:54.619 | + ./stack.sh:exit_trap:526                 :   jobs=
+2026-12-17 07:28:54.622 | + ./stack.sh:exit_trap:529                 :   [[ -n '' ]]
+2026-12-17 07:28:54.626 | + ./stack.sh:exit_trap:535                 :   '[' -f '' ']'
+2026-12-17 07:28:54.629 | + ./stack.sh:exit_trap:540                 :   kill_spinner
+2026-12-17 07:28:54.632 | + ./stack.sh:kill_spinner:435              :   '[' '!' -z '' ']'
+2026-12-17 07:28:54.635 | + ./stack.sh:exit_trap:542                 :   [[ 100 -ne 0 ]]
+2026-12-17 07:28:54.639 | + ./stack.sh:exit_trap:543                 :   echo 'Error on exit'
+2026-12-17 07:28:54.639 | Error on exit
+2026-12-17 07:28:54.643 | + ./stack.sh:exit_trap:545                 :   type -p generate-subunit
+2026-12-17 07:28:54.647 | + ./stack.sh:exit_trap:548                 :   [[ -z /opt/stack/logs ]]
+2026-12-17 07:28:54.651 | + ./stack.sh:exit_trap:551                 :   /usr/bin/python3.12 /opt/stack/devstack/tools/worlddump.py -d /opt/stack/logs
+2026-12-17 07:28:55.059 | + ./stack.sh:exit_trap:560                 :   exit 100
